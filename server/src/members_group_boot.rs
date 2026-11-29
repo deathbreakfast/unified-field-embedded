@@ -209,9 +209,10 @@ pub async fn ensure_members_group_and_grant(system: &Valence) -> anyhow::Result<
         match add_user(system, &group, user).await {
             Ok(true) => stats.added += 1,
             Ok(false) => {}
-            Err(_) => {
+            Err(e) => {
                 stats.failed += 1;
-                log::warn!("[server] members_group_boot: add member failed (details redacted)");
+                // The error text comes from this module and Valence; neither puts the user id in it.
+                log::warn!("[server] members_group_boot: add member failed: {e}");
             }
         }
     }
