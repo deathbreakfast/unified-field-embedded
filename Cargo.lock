@@ -6037,6 +6037,7 @@ dependencies = [
  "axum",
  "axum-login",
  "boson-uf-embedded",
+ "chrono",
  "chronon-uf-embedded",
  "counter-app-worker",
  "gauge",
