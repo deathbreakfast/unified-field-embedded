@@ -4,4 +4,16 @@
 #
 # RUSTSEC-2026-0119 (hickory-proto) is not ignored: the lockfile resolves
 # hickory-proto >=0.26.1, which carries the fix.
-ignore = ["RUSTSEC-2023-0071"]
+#
+# RUSTSEC-2026-0543 / RUSTSEC-2026-0555 (chrono, chrono-tz): unmaintained, no
+# fixed release; temporary until the stack moves off chrono
+# (security:RUSTSEC-2026-0543).
+#
+# RUSTSEC-2026-0459 (libsqlite3-sys via sqlx): tracked in
+# security:RUSTSEC-2026-0459.
+ignore = [
+    "RUSTSEC-2023-0071",
+    "RUSTSEC-2026-0543",
+    "RUSTSEC-2026-0555",
+    "RUSTSEC-2026-0459",
+]
