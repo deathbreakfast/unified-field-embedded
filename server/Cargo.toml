@@ -19,6 +19,7 @@ async-trait.workspace = true
 axum.workspace = true
 axum-login = { workspace = true, optional = true }
 boson-uf-embedded = { workspace = true, optional = true }
+chrono = { workspace = true, optional = true }
 chronon-uf-embedded = { workspace = true, optional = true }
 counter-app-worker = { workspace = true, optional = true }
 gauge = { workspace = true, optional = true }
@@ -75,6 +76,7 @@ server-embedded = [
     "dep:spectra-uf-embedded",
     "dep:spectra",
     "dep:valence-spectra-telemetry",
+    "dep:chrono",
     "dep:valence",
     "valence/sqlite",
     "dep:valence-platform",

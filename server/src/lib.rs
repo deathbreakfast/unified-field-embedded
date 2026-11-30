@@ -235,6 +235,8 @@ use tower_sessions::{Expiry, SessionManagerLayer};
 pub mod data_use_catalog;
 mod expiring_session_store;
 #[cfg(feature = "server-embedded")]
+mod members_group_boot;
+#[cfg(feature = "server-embedded")]
 mod permission_manifest_sync;
 pub mod platform;
 mod request_hardening;
@@ -526,6 +528,12 @@ async fn build_router_from_platform(
             super_user_boot::ensure_and_seed_super_users_for_valence(&boot_valence).await
         {
             log::warn!("[server] super user boot seed failed: {e}");
+        }
+        // `members` group: grant FilesRead and backfill existing users. After the
+        // manifest sync so the FilesRead row exists.
+        #[cfg(feature = "server-embedded")]
+        if let Err(e) = members_group_boot::ensure_members_group_and_grant(&boot_valence).await {
+            log::warn!("[server] members group boot failed: {e}");
         }
         if let Err(e) = boot_valence.ensure_ttl_for_all().await {
             log::warn!("[server] ensure_ttl_for_all failed: {e}");
