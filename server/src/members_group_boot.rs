@@ -4,7 +4,8 @@
 //! no default grant. Boot ensures the well-known `members` group, grants it
 //! `FilesRead`, and adds every Lepton user already in the database. Idempotent;
 //! runs only in the boot job (System actor), never in a request handler. Users
-//! who sign up later join on the next restart.
+//! who sign up later join on the next pass of the `members-group-reconcile`
+//! Chronon job.
 
 use chrono::Utc;
 use gauge::generated::{
@@ -316,6 +317,24 @@ mod tests {
         let late_user = seed_user(&v).await;
         let as_user = v.with_actor(Actor::User { user_id: late_user });
         assert!(!gauge::service::actor_can(&as_user, "FilesRead")
+            .await
+            .expect("actor_can"));
+    }
+
+    #[tokio::test]
+    async fn late_user_joins_on_next_reconcile_pass_happy() {
+        let v = boot_valence().await;
+        crate::permission_manifest_sync::sync_permission_manifests_for_valence(&v)
+            .await
+            .expect("manifest sync");
+        ensure_members_group_and_grant(&v).await.expect("boot");
+        let late_user = seed_user(&v).await;
+
+        let pass = ensure_members_group_and_grant(&v).await.expect("reconcile");
+        assert_eq!((pass.users_seen, pass.added, pass.failed), (1, 1, 0));
+
+        let as_user = v.with_actor(Actor::User { user_id: late_user });
+        assert!(gauge::service::actor_can(&as_user, "FilesRead")
             .await
             .expect("actor_can"));
     }

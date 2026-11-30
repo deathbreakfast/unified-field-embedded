@@ -21,10 +21,16 @@ axum-login = { workspace = true, optional = true }
 boson-uf-embedded = { workspace = true, optional = true }
 chrono = { workspace = true, optional = true }
 chronon-uf-embedded = { workspace = true, optional = true }
+chronon-coordinator = { workspace = true, optional = true }
+chronon-coordinator-macros = { workspace = true, optional = true }
+chronon-core = { workspace = true, optional = true }
+chronon-executor = { workspace = true, optional = true }
+chronon-valence-identity = { workspace = true, optional = true }
 counter-app-worker = { workspace = true, optional = true }
 gauge = { workspace = true, optional = true }
 gauge-app = { workspace = true, default-features = false, optional = true }
 higgs = { workspace = true, default-features = false, optional = true }
+inventory = { workspace = true, optional = true }
 lepton-host-adapter = { workspace = true, default-features = false, optional = true }
 lepton-identity = { workspace = true, optional = true }
 lepton-auth = { workspace = true, default-features = false, optional = true }
@@ -71,6 +77,12 @@ ssr = []
 server-embedded = [
     "app/server-embedded",
     "dep:chronon-uf-embedded",
+    "dep:chronon-coordinator",
+    "dep:chronon-coordinator-macros",
+    "dep:chronon-core",
+    "dep:chronon-executor",
+    "dep:chronon-valence-identity",
+    "dep:inventory",
     "dep:boson-uf-embedded",
     "dep:photon-uf-embedded",
     "dep:spectra-uf-embedded",

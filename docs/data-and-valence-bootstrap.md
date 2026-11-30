@@ -53,7 +53,7 @@ does not mutate process env.
 
 ## Members group
 
-My Files (`MesonRoutes`) needs `FilesRead`, and the manifest has no default grant. After the manifest sync, boot creates the `members` group, grants it `FilesRead`, and adds every existing Lepton user to it. It is idempotent and runs under the boot System actor. A user who signs up later joins on the next restart.
+My Files (`MesonRoutes`) needs `FilesRead`, and the manifest has no default grant. After the manifest sync, boot creates the `members` group, grants it `FilesRead`, and adds every existing Lepton user to it. It is idempotent and runs under the boot System actor. A Chronon job, `members-group-reconcile`, repeats the same pass every minute, so a user who signs up later gets `FilesRead` within a minute and no restart. The job starts as System like the other default jobs.
 
 ## Cloud Hybrid
 
