@@ -11,6 +11,9 @@ unmaintained = "workspace"
 ignore = [
     # Transitive hickory-proto via mail stack; upgrade when lepton-smtp moves.
     { id = "RUSTSEC-2026-0119", reason = "hickory-proto 0.24 O(n^2) via lettre; track lepton-smtp upgrade" },
+    { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained, no fixed release; temporary until the stack moves off chrono (security:RUSTSEC-2026-0543)" },
+    { id = "RUSTSEC-2026-0555", reason = "chrono-tz unmaintained, no fixed release; temporary until the stack moves off chrono (security:RUSTSEC-2026-0543)" },
+    { id = "RUSTSEC-2026-0459", reason = "libsqlite3-sys via sqlx, no fixed release in our sqlx; tracked in security:RUSTSEC-2026-0459" },
 ]
 
 [licenses]
