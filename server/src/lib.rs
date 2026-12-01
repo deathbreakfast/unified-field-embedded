@@ -237,6 +237,8 @@ mod expiring_session_store;
 #[cfg(feature = "server-embedded")]
 mod members_group_boot;
 #[cfg(feature = "server-embedded")]
+mod members_reconcile_job;
+#[cfg(feature = "server-embedded")]
 mod permission_manifest_sync;
 pub mod platform;
 mod request_hardening;

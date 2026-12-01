@@ -4,14 +4,17 @@
 //! no default grant. Boot ensures the well-known `members` group, grants it
 //! `FilesRead`, and adds every Lepton user already in the database. Idempotent;
 //! runs only in the boot job (System actor), never in a request handler. Users
-//! who sign up later join on the next restart.
+//! who sign up later join on the next pass of the `members-group-reconcile`
+//! Chronon job.
 
 use chrono::Utc;
 use gauge::generated::{
     Permission, PermissionGroup, PermissionGroupPrincipal, PermissionUserPrincipal,
 };
 use lepton_host_adapter::generated::User;
-use valence::{Model, StringPredicate, Valence};
+use std::collections::HashSet;
+
+use valence::{Model, RecordId, StringPredicate, Valence};
 
 /// Well-known id of the host `members` group.
 pub const MEMBERS_GROUP_ID: &str = "members";
@@ -35,7 +38,7 @@ async fn ensure_group(system: &Valence) -> anyhow::Result<PermissionGroup> {
     if let Some(group) = PermissionGroup::get(
         MEMBERS_GROUP_ID,
         system,
-        valence::use_!("In **host boot**, we **load Permission Group** so the `members` group is only created when it is missing. The result is used by boot logic, not displayed on a page."),
+        valence::use_!("In **host boot and the members reconcile job**, we **load Permission Group** so the `members` group is only created when it is missing. The result is used by that logic, not displayed on a page."),
     )
     .await?
     {
@@ -52,7 +55,7 @@ async fn ensure_group(system: &Valence) -> anyhow::Result<PermissionGroup> {
         MEMBERS_GROUP_ID,
         group,
         system,
-        valence::use_!("When **host boot** seeds the `members` group, we **save Permission Group** so Gauge can resolve default grants such as My Files on later requests. Gauge and permission services use this data for that workflow, not as a general export of personal fields."),
+        valence::use_!("When **host boot and the members reconcile job** seeds the `members` group, we **save Permission Group** so Gauge can resolve default grants such as My Files on later requests. Gauge and permission services use this data for that workflow, not as a general export of personal fields."),
     )
     .await?)
 }
@@ -65,7 +68,7 @@ async fn ensure_group_principal(
     if let Some(existing) = PermissionGroupPrincipal::get(
         &principal_id,
         system,
-        valence::use_!("In **host boot**, we **load Permission Group Principal** so the `members` grant reuses the existing principal. The result is used by boot logic, not displayed on a page."),
+        valence::use_!("In **host boot and the members reconcile job**, we **load Permission Group Principal** so the `members` grant reuses the existing principal. The result is used by that logic, not displayed on a page."),
     )
     .await?
     {
@@ -80,7 +83,7 @@ async fn ensure_group_principal(
         &principal_id,
         principal,
         system,
-        valence::use_!("When **host boot** grants a permission to the `members` group, we **save Permission Group Principal** so Gauge can match group members against the grant. Gauge uses this data for that workflow, not as a general export of personal fields."),
+        valence::use_!("When **host boot and the members reconcile job** grants a permission to the `members` group, we **save Permission Group Principal** so Gauge can match group members against the grant. Gauge uses this data for that workflow, not as a general export of personal fields."),
     )
     .await?)
 }
@@ -93,7 +96,7 @@ async fn grant_files_read(
 ) -> anyhow::Result<bool> {
     let Some(permission) = Permission::query(
         system,
-        valence::use_!("In **host boot**, we **list Permission** to find `FilesRead` before granting it to the `members` group. The result is used by boot logic, not displayed on a page."),
+        valence::use_!("In **host boot and the members reconcile job**, we **list Permission** to find `FilesRead` before granting it to the `members` group. The result is used by that logic, not displayed on a page."),
     )
     .where_name(StringPredicate::Equals(FILES_READ_PERMISSION.to_string()))
     .limit(1)
@@ -109,7 +112,7 @@ async fn grant_files_read(
     let allowed = permission
         .get_allowed_principals_record_ids(
             system,
-            valence::use_!("In **host boot**, we **follow the allowed-principal edges** of `FilesRead` so the `members` grant is written once. The result is used by boot logic, not displayed on a page."),
+            valence::use_!("In **host boot and the members reconcile job**, we **follow the allowed-principal edges** of `FilesRead` so the `members` grant is written once. The result is used by that logic, not displayed on a page."),
         )
         .await?;
     if allowed.contains(&principal_ref) {
@@ -119,7 +122,7 @@ async fn grant_files_read(
         .relate_to_allowed_principal_record(
             &principal_ref,
             system,
-            valence::use_!("When **host boot** grants `FilesRead` to the `members` group, we **write the allowed-principal edge** so group members may use My Files. Operators see the grant on the permission detail."),
+            valence::use_!("When **host boot and the members reconcile job** grants `FilesRead` to the `members` group, we **write the allowed-principal edge** so group members may use My Files. Operators see the grant on the permission detail."),
         )
         .await?;
     Ok(true)
@@ -138,7 +141,7 @@ async fn ensure_user_principal(
     if let Some(existing) = PermissionUserPrincipal::get(
         &principal_id,
         system,
-        valence::use_!("In **host boot**, we **load Permission User Principal** so each user is added to the `members` group through one principal. The result is used by boot logic, not displayed on a page."),
+        valence::use_!("In **host boot and the members reconcile job**, we **load Permission User Principal** so each user is added to the `members` group through one principal. The result is used by that logic, not displayed on a page."),
     )
     .await?
     {
@@ -149,23 +152,22 @@ async fn ensure_user_principal(
         &principal_id,
         principal,
         system,
-        valence::use_!("When **host boot** adds a user to the `members` group, we **save Permission User Principal** so Gauge can match the user against group grants. Gauge uses this data for that workflow, not as a general export of personal fields."),
+        valence::use_!("When **host boot and the members reconcile job** adds a user to the `members` group, we **save Permission User Principal** so Gauge can match the user against group grants. Gauge uses this data for that workflow, not as a general export of personal fields."),
     )
     .await?)
 }
 
-async fn add_user(system: &Valence, group: &PermissionGroup, user: &User) -> anyhow::Result<bool> {
+async fn add_user(
+    system: &Valence,
+    group: &PermissionGroup,
+    members: &mut HashSet<RecordId>,
+    user: &User,
+) -> anyhow::Result<bool> {
     let principal = ensure_user_principal(system, user).await?;
     let principal_ref = principal
         .id()
         .cloned()
         .ok_or_else(|| anyhow::anyhow!("user principal id missing after persist"))?;
-    let members = group
-        .get_members_record_ids(
-            system,
-            valence::use_!("In **host boot**, we **follow the member edges** of the `members` group so existing users are not added twice. The result is used by boot logic, not displayed on a page."),
-        )
-        .await?;
     if members.contains(&principal_ref) {
         return Ok(false);
     }
@@ -173,9 +175,10 @@ async fn add_user(system: &Valence, group: &PermissionGroup, user: &User) -> any
         .relate_to_member_record(
             &principal_ref,
             system,
-            valence::use_!("When **host boot** backfills the `members` group, we **write the member edge** so the user inherits the group's grants. Operators see the member on the group detail."),
+            valence::use_!("When **host boot and the members reconcile job** backfills the `members` group, we **write the member edge** so the user inherits the group's grants. Operators see the member on the group detail."),
         )
         .await?;
+    members.insert(principal_ref);
     Ok(true)
 }
 
@@ -188,7 +191,8 @@ async fn add_user(system: &Valence, group: &PermissionGroup, user: &User) -> any
 ///
 /// # Errors
 ///
-/// Returns when the group, its principal, the grant, or the user listing fails.
+/// Returns when the group, its principal, the grant, the user listing, or the member
+/// listing fails.
 pub async fn ensure_members_group_and_grant(system: &Valence) -> anyhow::Result<MembersBootStats> {
     let group = ensure_group(system).await?;
     let principal = ensure_group_principal(system, &group).await?;
@@ -201,12 +205,21 @@ pub async fn ensure_members_group_and_grant(system: &Valence) -> anyhow::Result<
     }
     let users = User::query(
         system,
-        valence::use_!("In **host boot**, we **list User** to add every existing user to the `members` group. Only the record ids are used, by boot logic; nothing is displayed."),
+        valence::use_!("In **host boot and the members reconcile job**, we **list User** to add every existing user to the `members` group. Only the record ids are used, by that logic; nothing is displayed."),
     )
     .await?;
     stats.users_seen = users.len();
+    // Load the member ids once; `add_user` keeps the set current as it adds.
+    let mut members: HashSet<RecordId> = group
+        .get_members_record_ids(
+            system,
+            valence::use_!("In **host boot and the members reconcile job**, we **follow the member edges** of the `members` group so existing users are not added twice. The result is used by that logic, not displayed on a page."),
+        )
+        .await?
+        .into_iter()
+        .collect();
     for user in &users {
-        match add_user(system, &group, user).await {
+        match add_user(system, &group, &mut members, user).await {
             Ok(true) => stats.added += 1,
             Ok(false) => {}
             Err(e) => {
@@ -316,6 +329,27 @@ mod tests {
         let late_user = seed_user(&v).await;
         let as_user = v.with_actor(Actor::User { user_id: late_user });
         assert!(!gauge::service::actor_can(&as_user, "FilesRead")
+            .await
+            .expect("actor_can"));
+    }
+
+    #[tokio::test]
+    async fn late_user_joins_on_next_reconcile_pass_happy() {
+        let v = boot_valence().await;
+        crate::permission_manifest_sync::sync_permission_manifests_for_valence(&v)
+            .await
+            .expect("manifest sync");
+        ensure_members_group_and_grant(&v).await.expect("boot");
+        let late_user = seed_user(&v).await;
+        let as_user = v.with_actor(Actor::User { user_id: late_user });
+        assert!(!gauge::service::actor_can(&as_user, "FilesRead")
+            .await
+            .expect("actor_can"));
+
+        let pass = ensure_members_group_and_grant(&v).await.expect("reconcile");
+        assert_eq!((pass.users_seen, pass.added, pass.failed), (1, 1, 0));
+
+        assert!(gauge::service::actor_can(&as_user, "FilesRead")
             .await
             .expect("actor_can"));
     }
