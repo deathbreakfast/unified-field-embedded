@@ -44,16 +44,12 @@ Add a slice when a new subsystem needs its own logical name. Keep `default` firs
 - Ensures TTL metadata
 - Registers Valence platform Chronon jobs (deletion / TTL / iter)
 - Seeds demo counter data when `server-embedded` is on
-- Syncs permission manifests, ensures the Super User group, then ensures the `members` group (below)
+- Syncs permission manifests, ensures the Super User group
 
 SQLite embedded defaults `VALENCE_OWNERSHIP_UNIFIED_FETCH=0` in the `server` binary
 `main` and in `host_e2e::install_lab_env` (ownership JOIN fetch path). Set
 the env var yourself before boot when you need a different value; `build_router`
 does not mutate process env.
-
-## Members group
-
-My Files (`MesonRoutes`) needs `FilesRead`, and the manifest has no default grant. After the manifest sync, boot creates the `members` group, grants it `FilesRead`, and adds every existing Lepton user to it. It is idempotent and runs under the boot System actor. A Chronon job, `members-group-reconcile`, repeats the same pass every minute, so a user who signs up later gets `FilesRead` within a minute and no restart. The job starts as System like the other default jobs.
 
 ## Cloud Hybrid
 
