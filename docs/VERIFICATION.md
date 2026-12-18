@@ -23,7 +23,7 @@ cargo fmt --all --check
 cargo test -p photon-uf-embedded -p boson-uf-embedded -p chronon-uf-embedded \
   -p spectra-uf-embedded
 cargo test -p server --features server-embedded --lib --test listen_addr_contract \
-  --test data_use_catalog
+  --test data_use_catalog --test static_assets
 cargo test -p server --features server-embedded,e2e-host-conformance --lib e2e_support
 cargo test -p app --features ssr,server-embedded --test full_product_surface_hygiene
 cargo clippy -p photon-uf-embedded -p boson-uf-embedded -p chronon-uf-embedded \

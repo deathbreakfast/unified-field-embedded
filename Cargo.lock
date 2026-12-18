@@ -14,7 +14,7 @@ version = "0.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d122413f284cf2d62fb1b7db97e02edb8cda96d769b16e443a4f6195e35662b0"
 dependencies = [
- "crypto-common",
+ "crypto-common 0.1.7",
  "generic-array",
 ]
 
@@ -348,7 +348,7 @@ dependencies = [
  "serde_json",
  "serde_path_to_error",
  "serde_urlencoded",
- "sha1",
+ "sha1 0.10.7",
  "sync_wrapper",
  "tokio",
  "tokio-tungstenite",
@@ -458,7 +458,7 @@ version = "0.10.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "46502ad458c9a52b69d4d4d32775c788b7a1b85e8bc9d482d92250fc0e3f8efe"
 dependencies = [
- "digest",
+ "digest 0.10.7",
 ]
 
 [[package]]
@@ -484,9 +484,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "block-buffer"
+version = "0.12.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
+dependencies = [
+ "hybrid-array",
+]
+
+[[package]]
 name = "boson-app"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/boson-uf-app?branch=main#2f9dd746a8ebbc8da8a2e43b56b014d54db83df6"
+source = "git+https://github.com/unified-field-dev/boson-uf-app?branch=main#961b86a332e66d94636fd40a3df3367bad37abe7"
 dependencies = [
  "axum",
  "boson-backend",
@@ -529,7 +538,7 @@ dependencies = [
 [[package]]
 name = "boson-backend"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/boson-uf-app?branch=main#2f9dd746a8ebbc8da8a2e43b56b014d54db83df6"
+source = "git+https://github.com/unified-field-dev/boson-uf-app?branch=main#961b86a332e66d94636fd40a3df3367bad37abe7"
 dependencies = [
  "boson-core",
  "chrono",
@@ -542,14 +551,14 @@ dependencies = [
 [[package]]
 name = "boson-backend-sql-common"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/boson?branch=main#3af2ba3ba83b7369cd87f8aa4a8926bcdc009c90"
+source = "git+https://github.com/unified-field-dev/boson?branch=main#8febfbdaf6d17efffe0eb6e7b54dab044e999325"
 dependencies = [
  "async-trait",
  "boson-core",
  "chrono",
  "serde",
  "serde_json",
- "sqlx",
+ "sqlx 0.8.6",
  "thiserror 2.0.21",
  "uuid",
 ]
@@ -557,19 +566,19 @@ dependencies = [
 [[package]]
 name = "boson-backend-sqlite"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/boson?branch=main#3af2ba3ba83b7369cd87f8aa4a8926bcdc009c90"
+source = "git+https://github.com/unified-field-dev/boson?branch=main#8febfbdaf6d17efffe0eb6e7b54dab044e999325"
 dependencies = [
  "async-trait",
  "boson-backend-sql-common",
  "boson-core",
  "chrono",
- "sqlx",
+ "sqlx 0.8.6",
 ]
 
 [[package]]
 name = "boson-coordinator"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/boson-coordinator?branch=main#72f3652fe0b0e57dbf3ac6021cb9b78253d01202"
+source = "git+https://github.com/unified-field-dev/boson-coordinator?branch=main#6917034a60d313fd133e8f08cfbb5493638dc779"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -584,7 +593,7 @@ dependencies = [
 [[package]]
 name = "boson-core"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/boson?branch=main#238083ca833fb5fad5be8d9b5e7f5dc2ca65be4d"
+source = "git+https://github.com/unified-field-dev/boson?branch=main#8febfbdaf6d17efffe0eb6e7b54dab044e999325"
 dependencies = [
  "async-trait",
  "chrono",
@@ -597,7 +606,7 @@ dependencies = [
 [[package]]
 name = "boson-macros"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/boson?branch=main#238083ca833fb5fad5be8d9b5e7f5dc2ca65be4d"
+source = "git+https://github.com/unified-field-dev/boson?branch=main#8febfbdaf6d17efffe0eb6e7b54dab044e999325"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -607,7 +616,7 @@ dependencies = [
 [[package]]
 name = "boson-runtime"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/boson?branch=main#238083ca833fb5fad5be8d9b5e7f5dc2ca65be4d"
+source = "git+https://github.com/unified-field-dev/boson?branch=main#8febfbdaf6d17efffe0eb6e7b54dab044e999325"
 dependencies = [
  "async-trait",
  "boson-core",
@@ -621,7 +630,7 @@ dependencies = [
 [[package]]
 name = "boson-spectra-telemetry"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/boson-spectra-telemetry?branch=main#0178f7ccb442348c608a08bc89d05082c94bc956"
+source = "git+https://github.com/unified-field-dev/boson-spectra-telemetry?branch=main#9f342daa8ba0c1f03b648d6502c8a93cfb49c1e5"
 dependencies = [
  "anyhow",
  "boson-telemetry",
@@ -637,7 +646,7 @@ dependencies = [
 [[package]]
 name = "boson-telemetry"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/boson?branch=main#238083ca833fb5fad5be8d9b5e7f5dc2ca65be4d"
+source = "git+https://github.com/unified-field-dev/boson?branch=main#8febfbdaf6d17efffe0eb6e7b54dab044e999325"
 dependencies = [
  "serde_json",
 ]
@@ -877,7 +886,7 @@ dependencies = [
 [[package]]
 name = "chronon-app"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/chronon-uf-app?branch=main#b1ec9623517fcee287583312bace6e326416e882"
+source = "git+https://github.com/unified-field-dev/chronon-uf-app?branch=main#51de8e9e5f3ef18635a23cb71554f0e348979992"
 dependencies = [
  "axum",
  "chrono",
@@ -919,7 +928,7 @@ dependencies = [
 [[package]]
 name = "chronon-backend"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/chronon-uf-app?branch=main#b1ec9623517fcee287583312bace6e326416e882"
+source = "git+https://github.com/unified-field-dev/chronon-uf-app?branch=main#51de8e9e5f3ef18635a23cb71554f0e348979992"
 dependencies = [
  "chrono",
  "chronon-core",
@@ -933,31 +942,31 @@ dependencies = [
 [[package]]
 name = "chronon-backend-sql-common"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/chronon?branch=main#25f4c532d00dec8f9748014e7183b6c4a77c6f0b"
+source = "git+https://github.com/unified-field-dev/chronon?branch=main#7a3e56f50aff8685d8dffa8b99c2950c06531b71"
 dependencies = [
  "async-trait",
  "chrono",
  "chronon-core",
  "serde_json",
- "sqlx",
+ "sqlx 0.8.6",
 ]
 
 [[package]]
 name = "chronon-backend-sqlite"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/chronon?branch=main#25f4c532d00dec8f9748014e7183b6c4a77c6f0b"
+source = "git+https://github.com/unified-field-dev/chronon?branch=main#7a3e56f50aff8685d8dffa8b99c2950c06531b71"
 dependencies = [
  "async-trait",
  "chrono",
  "chronon-backend-sql-common",
  "chronon-core",
- "sqlx",
+ "sqlx 0.8.6",
 ]
 
 [[package]]
 name = "chronon-coordinator"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/chronon-coordinator?branch=main#befe0da3e85ae00ea1e85486a3b282b9e60c0a4c"
+source = "git+https://github.com/unified-field-dev/chronon-coordinator?branch=main#66357e5d36649270cbac5aa40a15753a56e77e03"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -975,7 +984,7 @@ dependencies = [
 [[package]]
 name = "chronon-coordinator-macros"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/chronon-coordinator-macros?branch=main#e5a525806ccec70c95e150a22cc94aa71c23f831"
+source = "git+https://github.com/unified-field-dev/chronon-coordinator-macros?branch=main#5b7eb344b4ad1822dea6dc71e4ff5dba116ea4ab"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -986,7 +995,7 @@ dependencies = [
 [[package]]
 name = "chronon-core"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/chronon?branch=main#1227a568423becd0ba8b28bea91a157881581b0b"
+source = "git+https://github.com/unified-field-dev/chronon?branch=main#7a3e56f50aff8685d8dffa8b99c2950c06531b71"
 dependencies = [
  "async-trait",
  "chrono",
@@ -1000,7 +1009,7 @@ dependencies = [
 [[package]]
 name = "chronon-executor"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/chronon?branch=main#1227a568423becd0ba8b28bea91a157881581b0b"
+source = "git+https://github.com/unified-field-dev/chronon?branch=main#7a3e56f50aff8685d8dffa8b99c2950c06531b71"
 dependencies = [
  "chrono",
  "chronon-core",
@@ -1015,7 +1024,7 @@ dependencies = [
 [[package]]
 name = "chronon-macros"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/chronon?branch=main#25f4c532d00dec8f9748014e7183b6c4a77c6f0b"
+source = "git+https://github.com/unified-field-dev/chronon?branch=main#7a3e56f50aff8685d8dffa8b99c2950c06531b71"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1026,7 +1035,7 @@ dependencies = [
 [[package]]
 name = "chronon-runtime"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/chronon?branch=main#25f4c532d00dec8f9748014e7183b6c4a77c6f0b"
+source = "git+https://github.com/unified-field-dev/chronon?branch=main#7a3e56f50aff8685d8dffa8b99c2950c06531b71"
 dependencies = [
  "chrono",
  "chronon-core",
@@ -1044,7 +1053,7 @@ dependencies = [
 [[package]]
 name = "chronon-scheduler"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/chronon?branch=main#1227a568423becd0ba8b28bea91a157881581b0b"
+source = "git+https://github.com/unified-field-dev/chronon?branch=main#7a3e56f50aff8685d8dffa8b99c2950c06531b71"
 dependencies = [
  "chrono",
  "chrono-tz",
@@ -1062,7 +1071,7 @@ dependencies = [
 [[package]]
 name = "chronon-spectra-telemetry"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/chronon-spectra-telemetry?branch=main#57d8698dc77a7b389069cdf20d64523645944249"
+source = "git+https://github.com/unified-field-dev/chronon-spectra-telemetry?branch=main#52069db2e9b70d818acb763dcb3aa026da3eeede"
 dependencies = [
  "anyhow",
  "chrono",
@@ -1079,7 +1088,7 @@ dependencies = [
 [[package]]
 name = "chronon-telemetry"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/chronon?branch=main#1227a568423becd0ba8b28bea91a157881581b0b"
+source = "git+https://github.com/unified-field-dev/chronon?branch=main#7a3e56f50aff8685d8dffa8b99c2950c06531b71"
 dependencies = [
  "parking_lot",
  "tracing",
@@ -1122,10 +1131,16 @@ version = "0.4.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "773f3b9af64447d2ce9850330c473515014aa235e6a783b02db81ff39e4a3dad"
 dependencies = [
- "crypto-common",
+ "crypto-common 0.1.7",
  "inout",
  "zeroize",
 ]
+
+[[package]]
+name = "cmov"
+version = "0.5.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
 
 [[package]]
 name = "codee"
@@ -1292,6 +1307,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3d52eff69cd5e647efe296129160853a42795992097e8af39800e1060caeea9b"
 
 [[package]]
+name = "constant_time_eq"
+version = "0.6.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "144e7f1de087984240b7816d47f698b414979faa6f40839c5b86d6bd47db57b7"
+dependencies = [
+ "rustversion",
+]
+
+[[package]]
 name = "convert_case"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1363,7 +1387,7 @@ checksum = "7f8f80099a98041a3d1622845c271458a2d73e688351bf3cb999266764b81d48"
 [[package]]
 name = "counter-app"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/counter-app?branch=main#ec525a14b701337e63d083de2d9427432784e420"
+source = "git+https://github.com/unified-field-dev/counter-app?branch=main#6e8453b5809465b566c058b9505918424fb06a74"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -1408,7 +1432,7 @@ dependencies = [
 [[package]]
 name = "counter-app-spectra-topics"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/counter-app?branch=main#ec525a14b701337e63d083de2d9427432784e420"
+source = "git+https://github.com/unified-field-dev/counter-app?branch=main#6e8453b5809465b566c058b9505918424fb06a74"
 dependencies = [
  "anyhow",
  "chrono",
@@ -1425,7 +1449,7 @@ dependencies = [
 [[package]]
 name = "counter-app-worker"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/counter-app?branch=main#ec525a14b701337e63d083de2d9427432784e420"
+source = "git+https://github.com/unified-field-dev/counter-app?branch=main#6e8453b5809465b566c058b9505918424fb06a74"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -1572,6 +1596,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "crypto-common"
+version = "0.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
+dependencies = [
+ "hybrid-array",
+]
+
+[[package]]
 name = "cssparser"
 version = "0.33.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1612,6 +1645,15 @@ checksum = "13b588ba4ac1a99f7f2964d24b3d896ddc6bf847ee3855dbd4366f058cfcd331"
 dependencies = [
  "quote",
  "syn 2.0.119",
+]
+
+[[package]]
+name = "ctutils"
+version = "0.4.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "46e5308b8efe0682b61acf9a49226e64aadfad52dfe9d6e21566550b0bc3ae13"
+dependencies = [
+ "cmov",
 ]
 
 [[package]]
@@ -1745,10 +1787,21 @@ version = "0.10.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
 dependencies = [
- "block-buffer",
+ "block-buffer 0.10.4",
  "const-oid",
- "crypto-common",
+ "crypto-common 0.1.7",
  "subtle",
+]
+
+[[package]]
+name = "digest"
+version = "0.11.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
+dependencies = [
+ "block-buffer 0.12.3",
+ "crypto-common 0.2.2",
+ "ctutils",
 ]
 
 [[package]]
@@ -1883,6 +1936,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "etcetera"
+version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "de48cc4d1c1d97a20fd819def54b890cadde72ed3ad0c614822a0a433361be96"
+dependencies = [
+ "cfg-if",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
 name = "event-listener"
 version = "5.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1937,6 +2000,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "flume"
+version = "0.12.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5e139bc46ca777eb5efaf62df0ab8cc5fd400866427e56c68b22e414e53bd3be"
+dependencies = [
+ "futures-core",
+ "futures-sink",
+ "spin",
+]
+
+[[package]]
 name = "fnv"
 version = "1.0.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1947,6 +2021,12 @@ name = "foldhash"
 version = "0.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d9c4f5dac5e15c24eb999c26181a6ca40b39fe946cbe4c263c7209467bc83af2"
+
+[[package]]
+name = "foldhash"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
 
 [[package]]
 name = "foreign-types"
@@ -2091,7 +2171,7 @@ dependencies = [
 [[package]]
 name = "gauge"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/gauge?branch=main#d628494add2aaaa52eb4f1415abf4917788ace54"
+source = "git+https://github.com/unified-field-dev/gauge?branch=main#d086cc822f000e405c096f00fe72bc8389dc7e78"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2111,6 +2191,7 @@ dependencies = [
  "record-history",
  "serde",
  "serde_json",
+ "thiserror 2.0.21",
  "uf-notifications-core",
  "uf-product-macros",
  "uf-quark 0.1.3 (git+https://github.com/unified-field-dev/quark?branch=main)",
@@ -2125,11 +2206,13 @@ dependencies = [
 [[package]]
 name = "gauge-app"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/gauge-uf-app?branch=main#89c486adb5fba6d03c654b8b24c9df2945071cc8"
+source = "git+https://github.com/unified-field-dev/gauge-uf-app?branch=main#6df8e181f22239f626b1b67d0049cdfbacc9e890"
 dependencies = [
+ "anyhow",
  "async-trait",
  "cfg-if",
  "chrono",
+ "futures",
  "gauge",
  "higgs",
  "http",
@@ -2355,7 +2438,7 @@ checksum = "9229cfe53dfd69f0609a49f65461bd93001ea1ef889cd5529dd176593f5338a1"
 dependencies = [
  "allocator-api2",
  "equivalent",
- "foldhash",
+ "foldhash 0.1.5",
 ]
 
 [[package]]
@@ -2363,6 +2446,11 @@ name = "hashbrown"
 version = "0.16.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100"
+dependencies = [
+ "allocator-api2",
+ "equivalent",
+ "foldhash 0.2.0",
+]
 
 [[package]]
 name = "hashbrown"
@@ -2377,6 +2465,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7382cf6263419f2d8df38c55d7da83da5c18aef87fc7a7fc1fb1e344edfe14c1"
 dependencies = [
  "hashbrown 0.15.5",
+]
+
+[[package]]
+name = "hashlink"
+version = "0.11.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "824e001ac4f3012dd16a264bec811403a67ca9deb6c102fc5049b32c4574b35f"
+dependencies = [
+ "hashbrown 0.16.1",
 ]
 
 [[package]]
@@ -2464,7 +2561,7 @@ dependencies = [
 [[package]]
 name = "higgs"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/higgs?branch=main#4cbf56306f8cb01fec2e66b84e3fa5fb431fee42"
+source = "git+https://github.com/unified-field-dev/higgs?branch=main#ac8927a3abf1205f5abec47ba696b89c66813f11"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2484,7 +2581,7 @@ dependencies = [
 [[package]]
 name = "higgs-core"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/higgs?branch=main#4cbf56306f8cb01fec2e66b84e3fa5fb431fee42"
+source = "git+https://github.com/unified-field-dev/higgs?branch=main#ac8927a3abf1205f5abec47ba696b89c66813f11"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2502,7 +2599,7 @@ dependencies = [
 [[package]]
 name = "higgs-host"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/higgs?branch=main#4cbf56306f8cb01fec2e66b84e3fa5fb431fee42"
+source = "git+https://github.com/unified-field-dev/higgs?branch=main#ac8927a3abf1205f5abec47ba696b89c66813f11"
 dependencies = [
  "anyhow",
  "axum",
@@ -2518,7 +2615,7 @@ dependencies = [
 [[package]]
 name = "higgs-identity"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/higgs?branch=main#4cbf56306f8cb01fec2e66b84e3fa5fb431fee42"
+source = "git+https://github.com/unified-field-dev/higgs?branch=main#ac8927a3abf1205f5abec47ba696b89c66813f11"
 dependencies = [
  "async-trait",
  "serde",
@@ -2528,7 +2625,7 @@ dependencies = [
 [[package]]
 name = "higgs-macros"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/higgs?branch=main#4cbf56306f8cb01fec2e66b84e3fa5fb431fee42"
+source = "git+https://github.com/unified-field-dev/higgs?branch=main#ac8927a3abf1205f5abec47ba696b89c66813f11"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2541,7 +2638,16 @@ version = "0.12.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7b5f8eb2ad728638ea2c7d47a21db23b7b58a72ed6a38256b8a1849f15fbbdf7"
 dependencies = [
- "hmac",
+ "hmac 0.12.1",
+]
+
+[[package]]
+name = "hkdf"
+version = "0.13.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4aaa26c720c68b866f2c96ef5c1264b3e6f473fe5d4ce61cd44bbe913e553018"
+dependencies = [
+ "hmac 0.13.0",
 ]
 
 [[package]]
@@ -2550,7 +2656,16 @@ version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6c49c37c09c17a53d937dfbb742eb3a961d65a994e6bcdcf37e7399d0cc8ab5e"
 dependencies = [
- "digest",
+ "digest 0.10.7",
+]
+
+[[package]]
+name = "hmac"
+version = "0.13.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6303bc9732ae41b04cb554b844a762b4115a61bfaa81e3e83050991eeb56863f"
+dependencies = [
+ "digest 0.11.3",
 ]
 
 [[package]]
@@ -2646,6 +2761,15 @@ name = "httpdate"
 version = "1.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "df3b46402a9d5adb4c86a0cf463f42e19994e3ee891101b1841f30a545cb49a9"
+
+[[package]]
+name = "hybrid-array"
+version = "0.4.16"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bddab54b28b8a2c2c8b5c976a5a325b3f166910cf5b0f64f0a415e9317072a89"
+dependencies = [
+ "typenum",
+]
 
 [[package]]
 name = "hydration_context"
@@ -3105,7 +3229,7 @@ dependencies = [
 [[package]]
 name = "lepton"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/lepton?branch=main#63ef0a6fd9c33e6a7bbdb3d9f99da35b3ff163f0"
+source = "git+https://github.com/unified-field-dev/lepton?branch=main#87014fa637c36732fc7a578dbf7a01f78d964847"
 dependencies = [
  "lepton-host-adapter",
 ]
@@ -3113,7 +3237,7 @@ dependencies = [
 [[package]]
 name = "lepton-app"
 version = "0.2.0"
-source = "git+https://github.com/unified-field-dev/lepton-uf-app?branch=main#6fb5bcfd8b1321d3aa094379c145a539b926809f"
+source = "git+https://github.com/unified-field-dev/lepton-uf-app?branch=main#8b64e7d044a8fe0eb1636d623a00649c3125cfd5"
 dependencies = [
  "async-trait",
  "cfg-if",
@@ -3134,6 +3258,8 @@ dependencies = [
  "leptos_router",
  "meson-leptos",
  "orbital-base-components",
+ "orbital-data",
+ "orbital-datatable",
  "orbital-macros",
  "orbital-primitives",
  "orbital-theme",
@@ -3154,7 +3280,7 @@ dependencies = [
 [[package]]
 name = "lepton-auth"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/lepton?branch=main#63ef0a6fd9c33e6a7bbdb3d9f99da35b3ff163f0"
+source = "git+https://github.com/unified-field-dev/lepton?branch=main#87014fa637c36732fc7a578dbf7a01f78d964847"
 dependencies = [
  "anyhow",
  "argon2",
@@ -3178,13 +3304,12 @@ dependencies = [
  "leptos_axum",
  "leptos_router",
  "password-hash",
- "photon-leptos",
  "qrcode",
  "rand_core 0.6.4",
  "reqwest",
  "serde",
  "serde_json",
- "sha2",
+ "sha2 0.10.9",
  "thiserror 2.0.21",
  "tokio",
  "totp-rs",
@@ -3204,7 +3329,7 @@ dependencies = [
 [[package]]
 name = "lepton-auth-app"
 version = "0.2.0"
-source = "git+https://github.com/unified-field-dev/lepton-uf-app?branch=main#6fb5bcfd8b1321d3aa094379c145a539b926809f"
+source = "git+https://github.com/unified-field-dev/lepton-uf-app?branch=main#8b64e7d044a8fe0eb1636d623a00649c3125cfd5"
 dependencies = [
  "argon2",
  "async-trait",
@@ -3244,7 +3369,7 @@ dependencies = [
 [[package]]
 name = "lepton-auth-ui"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/lepton?branch=main#63ef0a6fd9c33e6a7bbdb3d9f99da35b3ff163f0"
+source = "git+https://github.com/unified-field-dev/lepton?branch=main#87014fa637c36732fc7a578dbf7a01f78d964847"
 dependencies = [
  "cfg-if",
  "lepton-auth",
@@ -3262,7 +3387,7 @@ dependencies = [
 [[package]]
 name = "lepton-host-adapter"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/lepton?branch=main#63ef0a6fd9c33e6a7bbdb3d9f99da35b3ff163f0"
+source = "git+https://github.com/unified-field-dev/lepton?branch=main#87014fa637c36732fc7a578dbf7a01f78d964847"
 dependencies = [
  "anyhow",
  "argon2",
@@ -3283,7 +3408,7 @@ dependencies = [
  "rand_core 0.6.4",
  "serde",
  "serde_json",
- "sha2",
+ "sha2 0.10.9",
  "thiserror 2.0.21",
  "tokio",
  "tracing",
@@ -3295,7 +3420,7 @@ dependencies = [
 [[package]]
 name = "lepton-identity"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/lepton?branch=main#63ef0a6fd9c33e6a7bbdb3d9f99da35b3ff163f0"
+source = "git+https://github.com/unified-field-dev/lepton?branch=main#87014fa637c36732fc7a578dbf7a01f78d964847"
 dependencies = [
  "anyhow",
  "argon2",
@@ -3305,6 +3430,7 @@ dependencies = [
  "rand_core 0.6.4",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
  "tracing",
  "uf-valence",
  "uf-valence-codegen",
@@ -3314,22 +3440,35 @@ dependencies = [
 [[package]]
 name = "lepton-shell"
 version = "0.2.0"
-source = "git+https://github.com/unified-field-dev/lepton-uf-app?branch=main#6fb5bcfd8b1321d3aa094379c145a539b926809f"
+source = "git+https://github.com/unified-field-dev/lepton-uf-app?branch=main#8b64e7d044a8fe0eb1636d623a00649c3125cfd5"
 dependencies = [
+ "chrono",
  "crc32fast",
+ "higgs",
+ "icondata",
+ "inventory",
  "lepton-auth",
  "lepton-auth-ui",
+ "lepton-identity",
  "leptos",
  "leptos_router",
+ "meson-leptos",
  "orbital-base-components",
+ "orbital-core-components",
  "orbital-primitives",
+ "serde",
+ "serde_json",
  "uf-product",
+ "uf-product-macros",
+ "uf-search-core",
+ "uf-spectra",
+ "uf-valence",
 ]
 
 [[package]]
 name = "lepton-sms"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/lepton?branch=main#63ef0a6fd9c33e6a7bbdb3d9f99da35b3ff163f0"
+source = "git+https://github.com/unified-field-dev/lepton?branch=main#87014fa637c36732fc7a578dbf7a01f78d964847"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -3344,7 +3483,7 @@ dependencies = [
 [[package]]
 name = "lepton-smtp"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/lepton?branch=main#63ef0a6fd9c33e6a7bbdb3d9f99da35b3ff163f0"
+source = "git+https://github.com/unified-field-dev/lepton?branch=main#87014fa637c36732fc7a578dbf7a01f78d964847"
 dependencies = [
  "async-trait",
  "hickory-resolver",
@@ -3360,7 +3499,7 @@ dependencies = [
 [[package]]
 name = "lepton-test-support"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/lepton?branch=main#63ef0a6fd9c33e6a7bbdb3d9f99da35b3ff163f0"
+source = "git+https://github.com/unified-field-dev/lepton?branch=main#87014fa637c36732fc7a578dbf7a01f78d964847"
 dependencies = [
  "axum",
  "chrono",
@@ -3725,6 +3864,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "linkify"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f1dfa36d52c581e9ec783a7ce2a5e0143da6237be5811a0b3153fedfdbe9f780"
+dependencies = [
+ "memchr",
+]
+
+[[package]]
 name = "linux-raw-sys"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3820,7 +3968,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d89e7ee0cfbedfc4da3340218492196241d89eefb6dab27de5df917a6d2e78cf"
 dependencies = [
  "cfg-if",
- "digest",
+ "digest 0.10.7",
+]
+
+[[package]]
+name = "md-5"
+version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "69b6441f590336821bb897fb28fc622898ccceb1d6cea3fde5ea86b090c4de98"
+dependencies = [
+ "cfg-if",
+ "digest 0.11.3",
 ]
 
 [[package]]
@@ -3832,7 +3990,7 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 [[package]]
 name = "meson"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/meson?branch=main#4c21801206e3e5f6a2a0835b2f1dc5d0e94ccc55"
+source = "git+https://github.com/unified-field-dev/meson?branch=main#9161265404e6974715caaf8a3fa60a23ac92211c"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -3858,12 +4016,13 @@ dependencies = [
  "uf-valence",
  "uf-valence-codegen",
  "uuid",
+ "zip",
 ]
 
 [[package]]
 name = "meson-app"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/meson-uf-app?branch=main#ce3f4eedf01a4c082ebea253c78a377fd86c5f16"
+source = "git+https://github.com/unified-field-dev/meson-uf-app?branch=main#10a2a33025ff3bac321f97252497d326b13fcf49"
 dependencies = [
  "async-trait",
  "axum",
@@ -3906,7 +4065,7 @@ dependencies = [
 [[package]]
 name = "meson-leptos"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/meson?branch=main#4c21801206e3e5f6a2a0835b2f1dc5d0e94ccc55"
+source = "git+https://github.com/unified-field-dev/meson?branch=main#9161265404e6974715caaf8a3fa60a23ac92211c"
 dependencies = [
  "axum",
  "higgs",
@@ -4013,7 +4172,7 @@ checksum = "27b02d87554356db9e9a873add8782d4ea6e3e58ea071a9adb9a2e8ddb884a8b"
 [[package]]
 name = "neutrino"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/neutrino?branch=main#03282d9d2e00cab0d18cfbd2604293a264d6c935"
+source = "git+https://github.com/unified-field-dev/neutrino?branch=main#d057ce25fc9013c73b102bde4949aa4bbdecf9c2"
 dependencies = [
  "anyhow",
  "argon2",
@@ -4043,7 +4202,7 @@ dependencies = [
 [[package]]
 name = "neutrino-app"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/neutrino-uf-app?branch=main#3f1046d0e6118d3fd3c126f7dc446f17eab2484b"
+source = "git+https://github.com/unified-field-dev/neutrino-uf-app?branch=main#773099aff416c1dfe3a47ded24bfa0480cff2fc8"
 dependencies = [
  "base64 0.22.1",
  "cfg-if",
@@ -4055,6 +4214,7 @@ dependencies = [
  "icondata_core",
  "lepton-auth",
  "lepton-auth-ui",
+ "lepton-identity",
  "lepton-shell",
  "leptos",
  "leptos_axum",
@@ -4082,7 +4242,7 @@ dependencies = [
 [[package]]
 name = "neutrino-spectra-telemetry"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/neutrino?branch=main#03282d9d2e00cab0d18cfbd2604293a264d6c935"
+source = "git+https://github.com/unified-field-dev/neutrino?branch=main#d057ce25fc9013c73b102bde4949aa4bbdecf9c2"
 dependencies = [
  "anyhow",
  "chrono",
@@ -4217,6 +4377,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "objc2-core-foundation"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2a180dd8642fa45cdb7dd721cd4c11b1cadd4929ce112ebd8b9f5803cc79d536"
+dependencies = [
+ "bitflags",
+]
+
+[[package]]
+name = "objc2-system-configuration"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7216bd11cbda54ccabcab84d523dc93b858ec75ecfb3a7d89513fa22464da396"
+dependencies = [
+ "objc2-core-foundation",
+]
+
+[[package]]
 name = "oco_ref"
 version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4303,7 +4481,7 @@ checksum = "8c04f5d74368e4d0dfe06c45c8627c81bd7c317d52762d118fb9b3076f6420fd"
 [[package]]
 name = "orbital-base-components"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/orbital?branch=main#eb61f297709421ad69bba027e7c0d425ff379e54"
+source = "git+https://github.com/unified-field-dev/orbital?branch=main#50d630aa56622d5242ff2e9c8cdd3b6ab2e4a9f8"
 dependencies = [
  "chrono",
  "icondata",
@@ -4327,7 +4505,7 @@ dependencies = [
 [[package]]
 name = "orbital-charts"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/orbital?branch=main#eb61f297709421ad69bba027e7c0d425ff379e54"
+source = "git+https://github.com/unified-field-dev/orbital?branch=main#50d630aa56622d5242ff2e9c8cdd3b6ab2e4a9f8"
 dependencies = [
  "bitflags",
  "chrono",
@@ -4352,30 +4530,34 @@ dependencies = [
 [[package]]
 name = "orbital-core-components"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/orbital?branch=main#eb61f297709421ad69bba027e7c0d425ff379e54"
+source = "git+https://github.com/unified-field-dev/orbital?branch=main#50d630aa56622d5242ff2e9c8cdd3b6ab2e4a9f8"
 dependencies = [
  "chrono",
  "icondata",
  "icondata_core",
  "inventory",
+ "js-sys",
  "leptos",
  "orbital-base-components",
  "orbital-macros",
+ "orbital-markdown",
  "orbital-motion",
  "orbital-style",
  "orbital-theme",
  "palette",
  "parcel_selectors",
  "pulldown-cmark",
+ "send_wrapper",
  "turf",
  "wasm-bindgen",
+ "wasm-bindgen-futures",
  "web-sys",
 ]
 
 [[package]]
 name = "orbital-data"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/orbital?branch=main#eb61f297709421ad69bba027e7c0d425ff379e54"
+source = "git+https://github.com/unified-field-dev/orbital?branch=main#50d630aa56622d5242ff2e9c8cdd3b6ab2e4a9f8"
 dependencies = [
  "chrono",
  "serde",
@@ -4384,7 +4566,7 @@ dependencies = [
 [[package]]
 name = "orbital-datatable"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/orbital?branch=main#eb61f297709421ad69bba027e7c0d425ff379e54"
+source = "git+https://github.com/unified-field-dev/orbital?branch=main#50d630aa56622d5242ff2e9c8cdd3b6ab2e4a9f8"
 dependencies = [
  "bitflags",
  "chrono",
@@ -4412,7 +4594,7 @@ dependencies = [
 [[package]]
 name = "orbital-date-pickers"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/orbital?branch=main#eb61f297709421ad69bba027e7c0d425ff379e54"
+source = "git+https://github.com/unified-field-dev/orbital?branch=main#50d630aa56622d5242ff2e9c8cdd3b6ab2e4a9f8"
 dependencies = [
  "bitflags",
  "chrono",
@@ -4433,7 +4615,7 @@ dependencies = [
 [[package]]
 name = "orbital-discussion"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/orbital?branch=main#eb61f297709421ad69bba027e7c0d425ff379e54"
+source = "git+https://github.com/unified-field-dev/orbital?branch=main#50d630aa56622d5242ff2e9c8cdd3b6ab2e4a9f8"
 dependencies = [
  "ammonia",
  "bitflags",
@@ -4457,9 +4639,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "orbital-graph"
+version = "0.1.4"
+source = "git+https://github.com/unified-field-dev/orbital?branch=main#50d630aa56622d5242ff2e9c8cdd3b6ab2e4a9f8"
+dependencies = [
+ "icondata",
+ "inventory",
+ "leptos",
+ "orbital-base-components",
+ "orbital-core-components",
+ "orbital-macros",
+ "orbital-style",
+ "orbital-theme",
+ "send_wrapper",
+ "wasm-bindgen",
+ "web-sys",
+]
+
+[[package]]
 name = "orbital-history"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/orbital?branch=main#eb61f297709421ad69bba027e7c0d425ff379e54"
+source = "git+https://github.com/unified-field-dev/orbital?branch=main#50d630aa56622d5242ff2e9c8cdd3b6ab2e4a9f8"
 dependencies = [
  "bitflags",
  "chrono",
@@ -4485,7 +4685,7 @@ dependencies = [
 [[package]]
 name = "orbital-macros"
 version = "0.1.5"
-source = "git+https://github.com/unified-field-dev/orbital?branch=main#eb61f297709421ad69bba027e7c0d425ff379e54"
+source = "git+https://github.com/unified-field-dev/orbital?branch=main#50d630aa56622d5242ff2e9c8cdd3b6ab2e4a9f8"
 dependencies = [
  "darling",
  "proc-macro2",
@@ -4496,9 +4696,10 @@ dependencies = [
 [[package]]
 name = "orbital-markdown"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/orbital?branch=main#eb61f297709421ad69bba027e7c0d425ff379e54"
+source = "git+https://github.com/unified-field-dev/orbital?branch=main#50d630aa56622d5242ff2e9c8cdd3b6ab2e4a9f8"
 dependencies = [
  "ammonia",
+ "linkify",
  "pulldown-cmark",
  "regex",
 ]
@@ -4506,7 +4707,7 @@ dependencies = [
 [[package]]
 name = "orbital-motion"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/orbital?branch=main#eb61f297709421ad69bba027e7c0d425ff379e54"
+source = "git+https://github.com/unified-field-dev/orbital?branch=main#50d630aa56622d5242ff2e9c8cdd3b6ab2e4a9f8"
 dependencies = [
  "icondata",
  "icondata_core",
@@ -4526,18 +4727,20 @@ dependencies = [
 [[package]]
 name = "orbital-paging"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/orbital?branch=main#eb61f297709421ad69bba027e7c0d425ff379e54"
+source = "git+https://github.com/unified-field-dev/orbital?branch=main#50d630aa56622d5242ff2e9c8cdd3b6ab2e4a9f8"
 dependencies = [
+ "base64 0.22.1",
  "leptos",
  "leptos-use",
  "orbital-data",
  "serde",
+ "serde_json",
 ]
 
 [[package]]
 name = "orbital-primitives"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/orbital?branch=main#eb61f297709421ad69bba027e7c0d425ff379e54"
+source = "git+https://github.com/unified-field-dev/orbital?branch=main#50d630aa56622d5242ff2e9c8cdd3b6ab2e4a9f8"
 dependencies = [
  "icondata",
  "icondata_core",
@@ -4549,6 +4752,7 @@ dependencies = [
  "orbital-datatable",
  "orbital-date-pickers",
  "orbital-discussion",
+ "orbital-graph",
  "orbital-history",
  "orbital-macros",
  "orbital-motion",
@@ -4562,7 +4766,7 @@ dependencies = [
 [[package]]
 name = "orbital-scheduler"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/orbital?branch=main#eb61f297709421ad69bba027e7c0d425ff379e54"
+source = "git+https://github.com/unified-field-dev/orbital?branch=main#50d630aa56622d5242ff2e9c8cdd3b6ab2e4a9f8"
 dependencies = [
  "bitflags",
  "chrono",
@@ -4587,7 +4791,7 @@ dependencies = [
 [[package]]
 name = "orbital-shell"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/orbital?branch=main#eb61f297709421ad69bba027e7c0d425ff379e54"
+source = "git+https://github.com/unified-field-dev/orbital?branch=main#50d630aa56622d5242ff2e9c8cdd3b6ab2e4a9f8"
 dependencies = [
  "icondata",
  "icondata_core",
@@ -4608,7 +4812,7 @@ dependencies = [
 [[package]]
 name = "orbital-style"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/orbital?branch=main#eb61f297709421ad69bba027e7c0d425ff379e54"
+source = "git+https://github.com/unified-field-dev/orbital?branch=main#50d630aa56622d5242ff2e9c8cdd3b6ab2e4a9f8"
 dependencies = [
  "cfg-if",
  "leptos",
@@ -4619,7 +4823,7 @@ dependencies = [
 [[package]]
 name = "orbital-theme"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/orbital?branch=main#eb61f297709421ad69bba027e7c0d425ff379e54"
+source = "git+https://github.com/unified-field-dev/orbital?branch=main#50d630aa56622d5242ff2e9c8cdd3b6ab2e4a9f8"
 dependencies = [
  "getset",
  "leptos",
@@ -4631,7 +4835,7 @@ dependencies = [
 [[package]]
 name = "orbital-tree"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/orbital?branch=main#eb61f297709421ad69bba027e7c0d425ff379e54"
+source = "git+https://github.com/unified-field-dev/orbital?branch=main#50d630aa56622d5242ff2e9c8cdd3b6ab2e4a9f8"
 dependencies = [
  "icondata_core",
  "inventory",
@@ -4642,7 +4846,7 @@ dependencies = [
 [[package]]
 name = "orbital-ui"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/orbital?branch=main#eb61f297709421ad69bba027e7c0d425ff379e54"
+source = "git+https://github.com/unified-field-dev/orbital?branch=main#50d630aa56622d5242ff2e9c8cdd3b6ab2e4a9f8"
 dependencies = [
  "axum",
  "cfg-if",
@@ -4934,7 +5138,7 @@ dependencies = [
 [[package]]
 name = "photon-app"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/photon-uf-app?branch=main#eb85b9a0d3e254894e009dcf0ac375ed7c1e06a0"
+source = "git+https://github.com/unified-field-dev/photon-uf-app?branch=main#c406f52c9caeea87c0e3a50d774902eee7e6c046"
 dependencies = [
  "chrono",
  "gauge",
@@ -4966,12 +5170,13 @@ dependencies = [
 [[package]]
 name = "photon-axum"
 version = "0.1.3"
-source = "git+https://github.com/unified-field-dev/photon-leptos?branch=main#568697f097a0782f5914d639ad93148e6746f642"
+source = "git+https://github.com/unified-field-dev/photon-leptos?branch=main#9921e178436294829a8219cdc58c3dba065a68f4"
 dependencies = [
  "axum",
  "futures",
  "photon-backend 0.1.4",
  "photon-runtime",
+ "serde",
  "serde_json",
  "thiserror 2.0.21",
  "tokio",
@@ -4981,7 +5186,7 @@ dependencies = [
 [[package]]
 name = "photon-backend"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/photon-uf-app?branch=main#eb85b9a0d3e254894e009dcf0ac375ed7c1e06a0"
+source = "git+https://github.com/unified-field-dev/photon-uf-app?branch=main#c406f52c9caeea87c0e3a50d774902eee7e6c046"
 dependencies = [
  "chrono",
  "serde",
@@ -4992,7 +5197,7 @@ dependencies = [
 [[package]]
 name = "photon-backend"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/photon?branch=main#9411ea15886527734d059bc04c4a21dc5a1a648f"
+source = "git+https://github.com/unified-field-dev/photon?branch=main#148629ad5a58bfa88b43689852c7b00646ac2ff6"
 dependencies = [
  "anyhow",
  "async-stream",
@@ -5018,7 +5223,7 @@ dependencies = [
 [[package]]
 name = "photon-backend-sqlite"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/photon?branch=main#9411ea15886527734d059bc04c4a21dc5a1a648f"
+source = "git+https://github.com/unified-field-dev/photon?branch=main#148629ad5a58bfa88b43689852c7b00646ac2ff6"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -5027,7 +5232,7 @@ dependencies = [
  "futures",
  "photon-backend 0.1.4",
  "serde_json",
- "sqlx",
+ "sqlx 0.9.1",
  "tokio",
  "uuid",
 ]
@@ -5035,7 +5240,7 @@ dependencies = [
 [[package]]
 name = "photon-leptos"
 version = "0.1.3"
-source = "git+https://github.com/unified-field-dev/photon-leptos?branch=main#568697f097a0782f5914d639ad93148e6746f642"
+source = "git+https://github.com/unified-field-dev/photon-leptos?branch=main#9921e178436294829a8219cdc58c3dba065a68f4"
 dependencies = [
  "cfg-if",
  "codee",
@@ -5056,7 +5261,7 @@ dependencies = [
 [[package]]
 name = "photon-leptos-macros"
 version = "0.1.3"
-source = "git+https://github.com/unified-field-dev/photon-leptos?branch=main#568697f097a0782f5914d639ad93148e6746f642"
+source = "git+https://github.com/unified-field-dev/photon-leptos?branch=main#9921e178436294829a8219cdc58c3dba065a68f4"
 dependencies = [
  "darling",
  "proc-macro2",
@@ -5067,7 +5272,7 @@ dependencies = [
 [[package]]
 name = "photon-macros"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/photon?branch=main#9411ea15886527734d059bc04c4a21dc5a1a648f"
+source = "git+https://github.com/unified-field-dev/photon?branch=main#148629ad5a58bfa88b43689852c7b00646ac2ff6"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -5077,7 +5282,7 @@ dependencies = [
 [[package]]
 name = "photon-runtime"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/photon?branch=main#9411ea15886527734d059bc04c4a21dc5a1a648f"
+source = "git+https://github.com/unified-field-dev/photon?branch=main#148629ad5a58bfa88b43689852c7b00646ac2ff6"
 dependencies = [
  "futures",
  "photon-backend 0.1.4",
@@ -5093,7 +5298,7 @@ dependencies = [
 [[package]]
 name = "photon-telemetry"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/photon?branch=main#9411ea15886527734d059bc04c4a21dc5a1a648f"
+source = "git+https://github.com/unified-field-dev/photon?branch=main#148629ad5a58bfa88b43689852c7b00646ac2ff6"
 dependencies = [
  "serde_json",
 ]
@@ -5606,7 +5811,7 @@ dependencies = [
 [[package]]
 name = "record-history"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/record-history?branch=main#6227879fdd20c4b8657c4bea611b9eb33278dc4b"
+source = "git+https://github.com/unified-field-dev/record-history?branch=main#f9c0229f1055508e25b7de1bbff6d152c1b53e44"
 dependencies = [
  "async-trait",
  "chrono",
@@ -5621,7 +5826,7 @@ dependencies = [
 [[package]]
 name = "record-history-leptos"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/record-history?branch=main#6227879fdd20c4b8657c4bea611b9eb33278dc4b"
+source = "git+https://github.com/unified-field-dev/record-history?branch=main#f9c0229f1055508e25b7de1bbff6d152c1b53e44"
 dependencies = [
  "anyhow",
  "chrono",
@@ -5753,7 +5958,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b8573f03f5883dcaebdfcf4725caa1ecb9c15b2ef50c43a07b816e06799bb12d"
 dependencies = [
  "const-oid",
- "digest",
+ "digest 0.10.7",
  "num-bigint-dig",
  "num-integer",
  "num-traits",
@@ -6151,7 +6356,18 @@ checksum = "a978451301f4db1d02937a4ab3ccce137717b81826e79b7d49ffe3244a13c3b8"
 dependencies = [
  "cfg-if",
  "cpufeatures 0.2.17",
- "digest",
+ "digest 0.10.7",
+]
+
+[[package]]
+name = "sha1"
+version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "aacc4cc499359472b4abe1bf11d0b12e688af9a805fa5e3016f9a386dc2d0214"
+dependencies = [
+ "cfg-if",
+ "cpufeatures 0.3.1",
+ "digest 0.11.3",
 ]
 
 [[package]]
@@ -6168,7 +6384,18 @@ checksum = "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
 dependencies = [
  "cfg-if",
  "cpufeatures 0.2.17",
- "digest",
+ "digest 0.10.7",
+]
+
+[[package]]
+name = "sha2"
+version = "0.11.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
+dependencies = [
+ "cfg-if",
+ "cpufeatures 0.3.1",
+ "digest 0.11.3",
 ]
 
 [[package]]
@@ -6202,7 +6429,7 @@ version = "2.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "77549399552de45a898a580c1b41d445bf730df867cc44e6c0233bbc4b8329de"
 dependencies = [
- "digest",
+ "digest 0.10.7",
  "rand_core 0.6.4",
 ]
 
@@ -6283,13 +6510,13 @@ dependencies = [
 [[package]]
 name = "soliton"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/soliton?branch=main#9e9fcafe19bda260a73b742560b7293dac4fa789"
+source = "git+https://github.com/unified-field-dev/soliton?branch=main#e931cd3a6d9267918f1b2d8cde86824f57899b96"
 dependencies = [
  "anyhow",
  "axum",
  "hex",
- "hmac",
- "sha2",
+ "hmac 0.12.1",
+ "sha2 0.10.9",
  "subtle",
  "tokio",
  "tracing",
@@ -6298,7 +6525,7 @@ dependencies = [
 [[package]]
 name = "spectra-app"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/spectra-uf-app?branch=main#3d4af419d9cf642641555a07ad1986859521a6a2"
+source = "git+https://github.com/unified-field-dev/spectra-uf-app?branch=main#a9fe7ce4f1d5e0edfdeabffc60da406c76c9a446"
 dependencies = [
  "chrono",
  "gauge",
@@ -6336,17 +6563,19 @@ dependencies = [
 [[package]]
 name = "spectra-backend"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/spectra-uf-app?branch=main#3d4af419d9cf642641555a07ad1986859521a6a2"
+source = "git+https://github.com/unified-field-dev/spectra-uf-app?branch=main#a9fe7ce4f1d5e0edfdeabffc60da406c76c9a446"
 dependencies = [
+ "chrono",
  "log",
  "serde",
+ "serde_json",
  "uf-spectra-core",
 ]
 
 [[package]]
 name = "spectra-backend-mem"
 version = "0.1.3"
-source = "git+https://github.com/unified-field-dev/Spectra?branch=main#8ac13d43006eabd993e2d79acb2d7c35df21b7f8"
+source = "git+https://github.com/unified-field-dev/Spectra?branch=main#9e3752e5afa61f1672bcca88c16bc00d074613b7"
 dependencies = [
  "async-trait",
  "chrono",
@@ -6359,7 +6588,7 @@ dependencies = [
 [[package]]
 name = "spectra-macros"
 version = "0.1.3"
-source = "git+https://github.com/unified-field-dev/Spectra?branch=main#8ac13d43006eabd993e2d79acb2d7c35df21b7f8"
+source = "git+https://github.com/unified-field-dev/Spectra?branch=main#9e3752e5afa61f1672bcca88c16bc00d074613b7"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -6369,7 +6598,7 @@ dependencies = [
 [[package]]
 name = "spectra-runtime"
 version = "0.1.3"
-source = "git+https://github.com/unified-field-dev/Spectra?branch=main#8ac13d43006eabd993e2d79acb2d7c35df21b7f8"
+source = "git+https://github.com/unified-field-dev/Spectra?branch=main#9e3752e5afa61f1672bcca88c16bc00d074613b7"
 dependencies = [
  "chrono",
  "serde_json",
@@ -6388,7 +6617,7 @@ dependencies = [
  "log",
  "serde",
  "serde_json",
- "sqlx",
+ "sqlx 0.8.6",
  "tempfile",
  "tokio",
  "uf-spectra",
@@ -6420,11 +6649,24 @@ version = "0.8.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1fefb893899429669dcdd979aff487bd78f4064e5e7907e4269081e0ef7d97dc"
 dependencies = [
- "sqlx-core",
- "sqlx-macros",
- "sqlx-mysql",
- "sqlx-postgres",
- "sqlx-sqlite",
+ "sqlx-core 0.8.6",
+ "sqlx-macros 0.8.6",
+ "sqlx-mysql 0.8.6",
+ "sqlx-postgres 0.8.6",
+ "sqlx-sqlite 0.8.6",
+]
+
+[[package]]
+name = "sqlx"
+version = "0.9.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "edb1dddfbdfe5fb99dba0541a87b2edb8adbd59e45815db22d32d4fbbb8813dd"
+dependencies = [
+ "sqlx-core 0.9.1",
+ "sqlx-macros 0.9.1",
+ "sqlx-mysql 0.9.1",
+ "sqlx-postgres 0.9.1",
+ "sqlx-sqlite 0.9.1",
 ]
 
 [[package]]
@@ -6445,7 +6687,7 @@ dependencies = [
  "futures-io",
  "futures-util",
  "hashbrown 0.15.5",
- "hashlink",
+ "hashlink 0.10.0",
  "indexmap",
  "log",
  "memchr",
@@ -6453,7 +6695,42 @@ dependencies = [
  "percent-encoding",
  "serde",
  "serde_json",
- "sha2",
+ "sha2 0.10.9",
+ "smallvec",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-stream",
+ "tracing",
+ "url",
+]
+
+[[package]]
+name = "sqlx-core"
+version = "0.9.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c08f9787cc5aff062567dea2205f8ae37a617b04342633ab4f74944858ea6072"
+dependencies = [
+ "base64 0.22.1",
+ "bytes",
+ "cfg-if",
+ "chrono",
+ "crc",
+ "crossbeam-queue",
+ "either",
+ "event-listener",
+ "futures-core",
+ "futures-intrusive",
+ "futures-io",
+ "futures-util",
+ "hashbrown 0.16.1",
+ "hashlink 0.11.1",
+ "indexmap",
+ "log",
+ "memchr",
+ "percent-encoding",
+ "serde",
+ "serde_json",
+ "sha2 0.11.3",
  "smallvec",
  "thiserror 2.0.21",
  "tokio",
@@ -6470,8 +6747,21 @@ checksum = "a2d452988ccaacfbf5e0bdbc348fb91d7c8af5bee192173ac3636b5fb6e6715d"
 dependencies = [
  "proc-macro2",
  "quote",
- "sqlx-core",
- "sqlx-macros-core",
+ "sqlx-core 0.8.6",
+ "sqlx-macros-core 0.8.6",
+ "syn 2.0.119",
+]
+
+[[package]]
+name = "sqlx-macros"
+version = "0.9.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bf62c58a1e7fd6031ee684eee21d07572f5aebe71c273a01ae4f04eeeba47c47"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "sqlx-core 0.9.1",
+ "sqlx-macros-core 0.9.1",
  "syn 2.0.119",
 ]
 
@@ -6490,11 +6780,36 @@ dependencies = [
  "quote",
  "serde",
  "serde_json",
- "sha2",
- "sqlx-core",
- "sqlx-mysql",
- "sqlx-postgres",
- "sqlx-sqlite",
+ "sha2 0.10.9",
+ "sqlx-core 0.8.6",
+ "sqlx-mysql 0.8.6",
+ "sqlx-postgres 0.8.6",
+ "sqlx-sqlite 0.8.6",
+ "syn 2.0.119",
+ "tokio",
+ "url",
+]
+
+[[package]]
+name = "sqlx-macros-core"
+version = "0.9.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c1ff75c9d609ac84aa8a3e0d92b5c0c54bf541a7f70db492fb40c9a4bea792c8"
+dependencies = [
+ "cfg-if",
+ "dotenvy",
+ "either",
+ "heck",
+ "hex",
+ "proc-macro2",
+ "quote",
+ "serde",
+ "serde_json",
+ "sha2 0.11.3",
+ "sqlx-core 0.9.1",
+ "sqlx-mysql 0.9.1",
+ "sqlx-postgres 0.9.1",
+ "sqlx-sqlite 0.9.1",
  "syn 2.0.119",
  "tokio",
  "url",
@@ -6513,7 +6828,7 @@ dependencies = [
  "bytes",
  "chrono",
  "crc",
- "digest",
+ "digest 0.10.7",
  "dotenvy",
  "either",
  "futures-channel",
@@ -6522,25 +6837,52 @@ dependencies = [
  "futures-util",
  "generic-array",
  "hex",
- "hkdf",
- "hmac",
+ "hkdf 0.12.4",
+ "hmac 0.12.1",
  "itoa",
  "log",
- "md-5",
+ "md-5 0.10.6",
  "memchr",
  "once_cell",
  "percent-encoding",
  "rand 0.8.8",
  "rsa",
  "serde",
- "sha1",
- "sha2",
+ "sha1 0.10.7",
+ "sha2 0.10.9",
  "smallvec",
- "sqlx-core",
+ "sqlx-core 0.8.6",
  "stringprep",
  "thiserror 2.0.21",
  "tracing",
- "whoami",
+ "whoami 1.6.1",
+]
+
+[[package]]
+name = "sqlx-mysql"
+version = "0.9.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "19eeb93b96eb10a3a59dfb436f3daf87d2fc41168ed9e9dc153ec8257dd6a761"
+dependencies = [
+ "bitflags",
+ "byteorder",
+ "bytes",
+ "chrono",
+ "crc",
+ "digest 0.11.3",
+ "dotenvy",
+ "either",
+ "futures-core",
+ "futures-util",
+ "generic-array",
+ "log",
+ "percent-encoding",
+ "serde",
+ "sha1 0.11.0",
+ "sha2 0.11.3",
+ "sqlx-core 0.9.1",
+ "thiserror 2.0.21",
+ "tracing",
 ]
 
 [[package]]
@@ -6556,29 +6898,65 @@ dependencies = [
  "chrono",
  "crc",
  "dotenvy",
- "etcetera",
+ "etcetera 0.8.0",
  "futures-channel",
  "futures-core",
  "futures-util",
  "hex",
- "hkdf",
- "hmac",
+ "hkdf 0.12.4",
+ "hmac 0.12.1",
  "home",
  "itoa",
  "log",
- "md-5",
+ "md-5 0.10.6",
  "memchr",
  "once_cell",
  "rand 0.8.8",
  "serde",
  "serde_json",
- "sha2",
+ "sha2 0.10.9",
  "smallvec",
- "sqlx-core",
+ "sqlx-core 0.8.6",
  "stringprep",
  "thiserror 2.0.21",
  "tracing",
- "whoami",
+ "whoami 1.6.1",
+]
+
+[[package]]
+name = "sqlx-postgres"
+version = "0.9.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b0e9e02f764a1fe640eeefc8eb33eeddd274204654ec9f2db8ff851a1dee2364"
+dependencies = [
+ "atoi",
+ "base64 0.22.1",
+ "bitflags",
+ "byteorder",
+ "chrono",
+ "crc",
+ "dotenvy",
+ "etcetera 0.11.0",
+ "futures-channel",
+ "futures-core",
+ "futures-util",
+ "hex",
+ "hkdf 0.13.0",
+ "hmac 0.13.0",
+ "itoa",
+ "log",
+ "md-5 0.11.0",
+ "memchr",
+ "rand 0.10.3",
+ "serde",
+ "serde_json",
+ "sha2 0.11.3",
+ "smallvec",
+ "sqlx-core 0.9.1",
+ "stringprep",
+ "thiserror 2.0.21",
+ "tracing",
+ "whoami 2.1.3",
 ]
 
 [[package]]
@@ -6589,7 +6967,7 @@ checksum = "c2d12fe70b2c1b4401038055f90f151b78208de1f9f89a7dbfd41587a10c3eea"
 dependencies = [
  "atoi",
  "chrono",
- "flume",
+ "flume 0.11.1",
  "futures-channel",
  "futures-core",
  "futures-executor",
@@ -6600,7 +6978,32 @@ dependencies = [
  "percent-encoding",
  "serde",
  "serde_urlencoded",
- "sqlx-core",
+ "sqlx-core 0.8.6",
+ "thiserror 2.0.21",
+ "tracing",
+ "url",
+]
+
+[[package]]
+name = "sqlx-sqlite"
+version = "0.9.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "88b6b78a34ddcb1db4046d462db8f79cee811019d7297b99fca8fac5de26672e"
+dependencies = [
+ "atoi",
+ "chrono",
+ "flume 0.12.0",
+ "form_urlencoded",
+ "futures-channel",
+ "futures-core",
+ "futures-executor",
+ "futures-intrusive",
+ "futures-util",
+ "libsqlite3-sys",
+ "log",
+ "percent-encoding",
+ "serde",
+ "sqlx-core 0.9.1",
  "thiserror 2.0.21",
  "tracing",
  "url",
@@ -6791,7 +7194,7 @@ dependencies = [
 [[package]]
 name = "tag"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/tag?branch=main#fb9bab34a4f488d3de9346ed27a83391eab22f9a"
+source = "git+https://github.com/unified-field-dev/tag?branch=main#b4bee263b111fd484226f6888a67a70ca3e8d6d4"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -6816,7 +7219,7 @@ dependencies = [
 [[package]]
 name = "tag-app"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/tag?branch=main#fb9bab34a4f488d3de9346ed27a83391eab22f9a"
+source = "git+https://github.com/unified-field-dev/tag?branch=main#b4bee263b111fd484226f6888a67a70ca3e8d6d4"
 dependencies = [
  "chrono",
  "higgs",
@@ -7128,9 +7531,9 @@ checksum = "50e69a15e21b2ff22c415446983978bded3244195f17d59cb113551c1e806f91"
 dependencies = [
  "base32",
  "constant_time_eq 0.3.1",
- "hmac",
- "sha1",
- "sha2",
+ "hmac 0.12.1",
+ "sha1 0.10.7",
+ "sha2 0.10.9",
 ]
 
 [[package]]
@@ -7338,7 +7741,7 @@ dependencies = [
  "httparse",
  "log",
  "rand 0.9.5",
- "sha1",
+ "sha1 0.10.7",
  "thiserror 2.0.21",
 ]
 
@@ -7421,7 +7824,7 @@ checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
 [[package]]
 name = "uf-appearance"
 version = "0.3.0"
-source = "git+https://github.com/unified-field-dev/unified-field-product?branch=main#2d83a89b228aa549b1170b59013d5e15f7dbf2a6"
+source = "git+https://github.com/unified-field-dev/unified-field-product?branch=main#609b6693bd5b6643ba3bf056b207ac369c6d2f46"
 dependencies = [
  "icondata",
  "inventory",
@@ -7433,7 +7836,7 @@ dependencies = [
 [[package]]
 name = "uf-apps"
 version = "0.3.0"
-source = "git+https://github.com/unified-field-dev/unified-field-product?branch=main#2d83a89b228aa549b1170b59013d5e15f7dbf2a6"
+source = "git+https://github.com/unified-field-dev/unified-field-product?branch=main#609b6693bd5b6643ba3bf056b207ac369c6d2f46"
 dependencies = [
  "crc32fast",
  "icondata",
@@ -7443,6 +7846,7 @@ dependencies = [
  "leptos_axum",
  "leptos_meta",
  "leptos_router",
+ "orbital-core-components",
  "orbital-macros",
  "orbital-paging",
  "serde",
@@ -7453,12 +7857,13 @@ dependencies = [
  "uf-integrations",
  "uf-product",
  "uf-product-macros",
+ "uf-welcome",
 ]
 
 [[package]]
 name = "uf-boson"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/boson?branch=main#3af2ba3ba83b7369cd87f8aa4a8926bcdc009c90"
+source = "git+https://github.com/unified-field-dev/boson?branch=main#8febfbdaf6d17efffe0eb6e7b54dab044e999325"
 dependencies = [
  "boson-backend-sqlite",
  "boson-core",
@@ -7473,7 +7878,7 @@ dependencies = [
 [[package]]
 name = "uf-chronon"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/chronon?branch=main#25f4c532d00dec8f9748014e7183b6c4a77c6f0b"
+source = "git+https://github.com/unified-field-dev/chronon?branch=main#7a3e56f50aff8685d8dffa8b99c2950c06531b71"
 dependencies = [
  "chronon-backend-sqlite",
  "chronon-core",
@@ -7488,7 +7893,7 @@ dependencies = [
 [[package]]
 name = "uf-codegen"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/unified-field-product?branch=main#2d83a89b228aa549b1170b59013d5e15f7dbf2a6"
+source = "git+https://github.com/unified-field-dev/unified-field-product?branch=main#609b6693bd5b6643ba3bf056b207ac369c6d2f46"
 dependencies = [
  "anyhow",
  "cargo_metadata",
@@ -7501,7 +7906,7 @@ dependencies = [
 [[package]]
 name = "uf-component-preview"
 version = "0.3.0"
-source = "git+https://github.com/unified-field-dev/unified-field-product?branch=main#2d83a89b228aa549b1170b59013d5e15f7dbf2a6"
+source = "git+https://github.com/unified-field-dev/unified-field-product?branch=main#609b6693bd5b6643ba3bf056b207ac369c6d2f46"
 dependencies = [
  "higgs",
  "icondata",
@@ -7533,7 +7938,7 @@ dependencies = [
 [[package]]
 name = "uf-help"
 version = "0.3.0"
-source = "git+https://github.com/unified-field-dev/unified-field-product?branch=main#2d83a89b228aa549b1170b59013d5e15f7dbf2a6"
+source = "git+https://github.com/unified-field-dev/unified-field-product?branch=main#609b6693bd5b6643ba3bf056b207ac369c6d2f46"
 dependencies = [
  "async-trait",
  "chrono",
@@ -7545,6 +7950,7 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror 2.0.21",
+ "tracing",
  "uf-help-macros",
  "uf-product",
  "uf-product-macros",
@@ -7556,7 +7962,7 @@ dependencies = [
 [[package]]
 name = "uf-help-macros"
 version = "0.3.0"
-source = "git+https://github.com/unified-field-dev/unified-field-product?branch=main#2d83a89b228aa549b1170b59013d5e15f7dbf2a6"
+source = "git+https://github.com/unified-field-dev/unified-field-product?branch=main#609b6693bd5b6643ba3bf056b207ac369c6d2f46"
 dependencies = [
  "darling",
  "proc-macro2",
@@ -7567,7 +7973,7 @@ dependencies = [
 [[package]]
 name = "uf-integrations"
 version = "0.3.0"
-source = "git+https://github.com/unified-field-dev/unified-field-product?branch=main#2d83a89b228aa549b1170b59013d5e15f7dbf2a6"
+source = "git+https://github.com/unified-field-dev/unified-field-product?branch=main#609b6693bd5b6643ba3bf056b207ac369c6d2f46"
 dependencies = [
  "icondata",
  "inventory",
@@ -7580,6 +7986,7 @@ dependencies = [
  "orbital-primitives",
  "orbital-shell",
  "orbital-theme",
+ "tracing",
  "turf",
  "uf-appearance",
  "uf-help",
@@ -7592,7 +7999,7 @@ dependencies = [
 [[package]]
 name = "uf-lepton-delivery-boot"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/uf-oauth-boot?branch=main#63b523adb9a344bd70302da4e68725ef41ed3d1b"
+source = "git+https://github.com/unified-field-dev/uf-oauth-boot?branch=main#d9e9bfe758f7768f178e9a25173a8b218aa84296"
 dependencies = [
  "async-trait",
  "chrono",
@@ -7617,12 +8024,14 @@ dependencies = [
 [[package]]
 name = "uf-notifications"
 version = "0.3.0"
-source = "git+https://github.com/unified-field-dev/unified-field-product?branch=main#2d83a89b228aa549b1170b59013d5e15f7dbf2a6"
+source = "git+https://github.com/unified-field-dev/unified-field-product?branch=main#609b6693bd5b6643ba3bf056b207ac369c6d2f46"
 dependencies = [
  "chrono",
  "icondata",
  "icondata_core",
  "inventory",
+ "lepton-auth",
+ "lepton-identity",
  "leptos",
  "leptos_axum",
  "leptos_meta",
@@ -7647,7 +8056,7 @@ dependencies = [
 [[package]]
 name = "uf-notifications-api"
 version = "0.3.0"
-source = "git+https://github.com/unified-field-dev/uf-notifications?branch=main#e4d0aab43cfca646327e1014c10fb02333014201"
+source = "git+https://github.com/unified-field-dev/uf-notifications?branch=main#187a466166481ba3976a324f24ba02f1d9d989bc"
 dependencies = [
  "axum",
  "chrono",
@@ -7670,16 +8079,33 @@ dependencies = [
 [[package]]
 name = "uf-notifications-core"
 version = "0.3.0"
-source = "git+https://github.com/unified-field-dev/uf-notifications?branch=main#e4d0aab43cfca646327e1014c10fb02333014201"
+source = "git+https://github.com/unified-field-dev/uf-notifications?branch=main#187a466166481ba3976a324f24ba02f1d9d989bc"
 dependencies = [
+ "anyhow",
  "async-trait",
+ "boson-core",
+ "boson-macros",
+ "boson-runtime",
+ "boson-valence-identity",
  "chrono",
+ "chrono-tz",
+ "chronon-coordinator",
+ "chronon-coordinator-macros",
+ "chronon-core",
+ "chronon-executor",
+ "chronon-valence-identity",
  "futures",
+ "hex",
+ "inventory",
  "lepton-identity",
+ "log",
+ "rand 0.8.8",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
  "tracing",
  "uf-photon",
+ "uf-quark 0.1.3 (git+https://github.com/unified-field-dev/quark?branch=main)",
  "uf-valence",
  "uf-valence-codegen",
  "uuid",
@@ -7688,7 +8114,7 @@ dependencies = [
 [[package]]
 name = "uf-oauth-boot"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/uf-oauth-boot?branch=main#63b523adb9a344bd70302da4e68725ef41ed3d1b"
+source = "git+https://github.com/unified-field-dev/uf-oauth-boot?branch=main#d9e9bfe758f7768f178e9a25173a8b218aa84296"
 dependencies = [
  "anyhow",
  "lepton-auth",
@@ -7700,7 +8126,7 @@ dependencies = [
 [[package]]
 name = "uf-photon"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/photon?branch=main#9411ea15886527734d059bc04c4a21dc5a1a648f"
+source = "git+https://github.com/unified-field-dev/photon?branch=main#148629ad5a58bfa88b43689852c7b00646ac2ff6"
 dependencies = [
  "photon-backend 0.1.4",
  "photon-backend-sqlite",
@@ -7714,7 +8140,7 @@ dependencies = [
 [[package]]
 name = "uf-photon-core"
 version = "0.1.4"
-source = "git+https://github.com/unified-field-dev/photon?branch=main#9411ea15886527734d059bc04c4a21dc5a1a648f"
+source = "git+https://github.com/unified-field-dev/photon?branch=main#148629ad5a58bfa88b43689852c7b00646ac2ff6"
 dependencies = [
  "serde",
  "serde_json",
@@ -7724,7 +8150,7 @@ dependencies = [
 [[package]]
 name = "uf-product"
 version = "0.3.0"
-source = "git+https://github.com/unified-field-dev/unified-field-product?branch=main#2d83a89b228aa549b1170b59013d5e15f7dbf2a6"
+source = "git+https://github.com/unified-field-dev/unified-field-product?branch=main#609b6693bd5b6643ba3bf056b207ac369c6d2f46"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -7734,7 +8160,11 @@ dependencies = [
  "dashmap 5.5.3",
  "higgs",
  "higgs-host",
+ "icondata",
  "inventory",
+ "js-sys",
+ "lepton-auth",
+ "lepton-auth-ui",
  "lepton-host-adapter",
  "lepton-identity",
  "leptos",
@@ -7756,12 +8186,15 @@ dependencies = [
  "uf-valence",
  "uf-valence-codegen",
  "url",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
 ]
 
 [[package]]
 name = "uf-product-macros"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/unified-field-product?branch=main#2d83a89b228aa549b1170b59013d5e15f7dbf2a6"
+source = "git+https://github.com/unified-field-dev/unified-field-product?branch=main#609b6693bd5b6643ba3bf056b207ac369c6d2f46"
 dependencies = [
  "darling",
  "proc-macro2",
@@ -7789,7 +8222,7 @@ dependencies = [
 [[package]]
 name = "uf-search-core"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/unified-field-product?branch=main#2d83a89b228aa549b1170b59013d5e15f7dbf2a6"
+source = "git+https://github.com/unified-field-dev/unified-field-product?branch=main#609b6693bd5b6643ba3bf056b207ac369c6d2f46"
 dependencies = [
  "anyhow",
  "serde",
@@ -7800,7 +8233,7 @@ dependencies = [
 [[package]]
 name = "uf-spectra"
 version = "0.1.3"
-source = "git+https://github.com/unified-field-dev/Spectra?branch=main#8ac13d43006eabd993e2d79acb2d7c35df21b7f8"
+source = "git+https://github.com/unified-field-dev/Spectra?branch=main#9e3752e5afa61f1672bcca88c16bc00d074613b7"
 dependencies = [
  "chrono",
  "serde",
@@ -7814,7 +8247,7 @@ dependencies = [
 [[package]]
 name = "uf-spectra-core"
 version = "0.1.3"
-source = "git+https://github.com/unified-field-dev/Spectra?branch=main#8ac13d43006eabd993e2d79acb2d7c35df21b7f8"
+source = "git+https://github.com/unified-field-dev/Spectra?branch=main#9e3752e5afa61f1672bcca88c16bc00d074613b7"
 dependencies = [
  "async-trait",
  "chrono",
@@ -7832,7 +8265,7 @@ dependencies = [
 [[package]]
 name = "uf-valence"
 version = "0.1.5"
-source = "git+https://github.com/unified-field-dev/valence?branch=main#6a27698507c61eb5ce0287e28798b8711f14a994"
+source = "git+https://github.com/unified-field-dev/valence?branch=main#fd0fd2d34abce28118bb7a8898572ae0a1f554c1"
 dependencies = [
  "uf-valence-backend-mem",
  "uf-valence-backend-sqlite",
@@ -7843,7 +8276,7 @@ dependencies = [
 [[package]]
 name = "uf-valence-backend-mem"
 version = "0.1.5"
-source = "git+https://github.com/unified-field-dev/valence?branch=main#6a27698507c61eb5ce0287e28798b8711f14a994"
+source = "git+https://github.com/unified-field-dev/valence?branch=main#fd0fd2d34abce28118bb7a8898572ae0a1f554c1"
 dependencies = [
  "async-trait",
  "serde_json",
@@ -7854,11 +8287,11 @@ dependencies = [
 [[package]]
 name = "uf-valence-backend-sql"
 version = "0.1.5"
-source = "git+https://github.com/unified-field-dev/valence?branch=main#6a27698507c61eb5ce0287e28798b8711f14a994"
+source = "git+https://github.com/unified-field-dev/valence?branch=main#fd0fd2d34abce28118bb7a8898572ae0a1f554c1"
 dependencies = [
  "serde",
  "serde_json",
- "sqlx",
+ "sqlx 0.8.6",
  "thiserror 2.0.21",
  "tokio",
  "tracing",
@@ -7869,11 +8302,11 @@ dependencies = [
 [[package]]
 name = "uf-valence-backend-sqlite"
 version = "0.1.5"
-source = "git+https://github.com/unified-field-dev/valence?branch=main#6a27698507c61eb5ce0287e28798b8711f14a994"
+source = "git+https://github.com/unified-field-dev/valence?branch=main#fd0fd2d34abce28118bb7a8898572ae0a1f554c1"
 dependencies = [
  "async-trait",
  "serde_json",
- "sqlx",
+ "sqlx 0.8.6",
  "tokio",
  "uf-valence-backend-sql",
  "uf-valence-core",
@@ -7883,7 +8316,7 @@ dependencies = [
 [[package]]
 name = "uf-valence-codegen"
 version = "0.1.5"
-source = "git+https://github.com/unified-field-dev/valence?branch=main#6a27698507c61eb5ce0287e28798b8711f14a994"
+source = "git+https://github.com/unified-field-dev/valence?branch=main#fd0fd2d34abce28118bb7a8898572ae0a1f554c1"
 dependencies = [
  "anyhow",
  "prettyplease",
@@ -7897,7 +8330,7 @@ dependencies = [
 [[package]]
 name = "uf-valence-core"
 version = "0.1.5"
-source = "git+https://github.com/unified-field-dev/valence?branch=main#6a27698507c61eb5ce0287e28798b8711f14a994"
+source = "git+https://github.com/unified-field-dev/valence?branch=main#fd0fd2d34abce28118bb7a8898572ae0a1f554c1"
 dependencies = [
  "async-trait",
  "chrono",
@@ -7916,7 +8349,7 @@ dependencies = [
 [[package]]
 name = "uf-valence-data-use-scan"
 version = "0.1.5"
-source = "git+https://github.com/unified-field-dev/valence?branch=main#6a27698507c61eb5ce0287e28798b8711f14a994"
+source = "git+https://github.com/unified-field-dev/valence?branch=main#fd0fd2d34abce28118bb7a8898572ae0a1f554c1"
 dependencies = [
  "cargo_metadata",
  "ignore",
@@ -7929,7 +8362,7 @@ dependencies = [
 [[package]]
 name = "uf-valence-macros"
 version = "0.1.5"
-source = "git+https://github.com/unified-field-dev/valence?branch=main#6a27698507c61eb5ce0287e28798b8711f14a994"
+source = "git+https://github.com/unified-field-dev/valence?branch=main#fd0fd2d34abce28118bb7a8898572ae0a1f554c1"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -7940,7 +8373,7 @@ dependencies = [
 [[package]]
 name = "uf-valence-schema-dsl"
 version = "0.1.5"
-source = "git+https://github.com/unified-field-dev/valence?branch=main#6a27698507c61eb5ce0287e28798b8711f14a994"
+source = "git+https://github.com/unified-field-dev/valence?branch=main#fd0fd2d34abce28118bb7a8898572ae0a1f554c1"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -7950,7 +8383,7 @@ dependencies = [
 [[package]]
 name = "uf-valence-telemetry"
 version = "0.1.5"
-source = "git+https://github.com/unified-field-dev/valence?branch=main#6a27698507c61eb5ce0287e28798b8711f14a994"
+source = "git+https://github.com/unified-field-dev/valence?branch=main#fd0fd2d34abce28118bb7a8898572ae0a1f554c1"
 dependencies = [
  "serde_json",
 ]
@@ -7958,7 +8391,7 @@ dependencies = [
 [[package]]
 name = "uf-welcome"
 version = "0.3.0"
-source = "git+https://github.com/unified-field-dev/unified-field-product?branch=main#2d83a89b228aa549b1170b59013d5e15f7dbf2a6"
+source = "git+https://github.com/unified-field-dev/unified-field-product?branch=main#609b6693bd5b6643ba3bf056b207ac369c6d2f46"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -7968,6 +8401,8 @@ dependencies = [
  "icondata",
  "icondata_core",
  "inventory",
+ "lepton-auth",
+ "lepton-identity",
  "leptos",
  "leptos_axum",
  "leptos_meta",
@@ -7976,10 +8411,10 @@ dependencies = [
  "serde",
  "serde_json",
  "tower-sessions",
- "turf",
  "uf-help",
  "uf-help-macros",
  "uf-integrations",
+ "uf-notifications-api",
  "uf-product",
  "uf-product-macros",
  "uf-quark 0.1.3 (git+https://github.com/unified-field-dev/quark?branch=main)",
@@ -8046,7 +8481,7 @@ version = "0.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fc1de2c688dc15305988b563c3854064043356019f97a4b46276fe734c4f07ea"
 dependencies = [
- "crypto-common",
+ "crypto-common 0.1.7",
  "subtle",
 ]
 
@@ -8097,8 +8532,9 @@ dependencies = [
 [[package]]
 name = "valence-app"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/valence-uf-app?branch=main#3c54415473265ef8973eef4fb0e9ad0015f298d9"
+source = "git+https://github.com/unified-field-dev/valence-uf-app?branch=main#5835d8263c3951c24b280ece75994ffd0c7fdeea"
 dependencies = [
+ "async-trait",
  "chrono",
  "gauge",
  "higgs",
@@ -8106,6 +8542,7 @@ dependencies = [
  "icondata_core",
  "inventory",
  "js-sys",
+ "lepton",
  "lepton-shell",
  "leptos",
  "leptos-use",
@@ -8134,6 +8571,7 @@ dependencies = [
  "uf-spectra",
  "uf-spectra-core",
  "uf-valence",
+ "uf-valence-codegen",
  "urlencoding",
  "uuid",
  "valence-backend",
@@ -8145,18 +8583,21 @@ dependencies = [
 [[package]]
 name = "valence-backend"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/valence-uf-app?branch=main#3c54415473265ef8973eef4fb0e9ad0015f298d9"
+source = "git+https://github.com/unified-field-dev/valence-uf-app?branch=main#5835d8263c3951c24b280ece75994ffd0c7fdeea"
 dependencies = [
+ "chrono",
  "orbital-data",
  "orbital-paging",
  "serde",
  "serde_json",
+ "uf-spectra",
+ "uf-spectra-core",
 ]
 
 [[package]]
 name = "valence-platform"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/valence-platform?branch=main#12c9e09c8cf24e42f6ac4b241a78d48c1e2a5737"
+source = "git+https://github.com/unified-field-dev/valence-platform?branch=main#292a16f8f6698cf3603ed0670c603e22859df379"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -8186,7 +8627,7 @@ dependencies = [
 [[package]]
 name = "valence-spectra-telemetry"
 version = "0.1.0"
-source = "git+https://github.com/unified-field-dev/valence-spectra-telemetry?branch=main#c8acb9e65cff907c4fa569604886d867e2642fe2"
+source = "git+https://github.com/unified-field-dev/valence-spectra-telemetry?branch=main#44b675156bf7f04885f89450d882d1aa666448f0"
 dependencies = [
  "anyhow",
  "chrono",
@@ -8344,7 +8785,7 @@ checksum = "3e653af7ee4a9ef0fce481a9ec6f43cb78de20d0cdb4f4f5862e1dc6e407e6c8"
 dependencies = [
  "base16",
  "quote",
- "sha2",
+ "sha2 0.10.9",
  "syn 2.0.119",
 ]
 
@@ -8465,6 +8906,18 @@ checksum = "5d4a4db5077702ca3015d3d02d74974948aba2ad9e12ab7df718ee64ccd7e97d"
 dependencies = [
  "libredox",
  "wasite",
+]
+
+[[package]]
+name = "whoami"
+version = "2.1.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "626c4bac6755d76ffc12cb01b2eac751db1996b9e0041de9aa02c8c211ddc82c"
+dependencies = [
+ "libc",
+ "libredox",
+ "objc2-system-configuration",
+ "web-sys",
 ]
 
 [[package]]
@@ -8828,6 +9281,20 @@ name = "zeroize"
 version = "1.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e13c156562582aa81c60cb29407084cdb54c4164760106ab78e6c5b0858cf64e"
+dependencies = [
+ "zeroize_derive",
+]
+
+[[package]]
+name = "zeroize_derive"
+version = "1.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3c50655cbb0fe3fc43170059e702f1ce5e19b84cec58dc87b037a09935c2f328"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
 
 [[package]]
 name = "zerotrie"
@@ -8864,18 +9331,21 @@ dependencies = [
 
 [[package]]
 name = "zip"
-version = "9.2.0"
+version = "9.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3f5b58784007ff6e5f280ec82c8596686a3b9b5dd5836c63288d4479f84728b9"
+checksum = "9fffaf455379727f22cc7e9c3cbb53957829e61d7d92d8462d626e7f9114d304"
 dependencies = [
+ "constant_time_eq 0.6.2",
  "crc32fast",
  "flate2",
  "getrandom 0.4.3",
  "indexmap",
+ "libc",
  "memchr",
  "nix",
  "typed-path",
  "windows-sys 0.61.2",
+ "zeroize",
  "zopfli",
 ]
 
@@ -8906,14 +9376,14 @@ dependencies = [
 [[patch.unused]]
 name = "uf-valence-backend-hybrid"
 version = "0.1.5"
-source = "git+https://github.com/unified-field-dev/valence?branch=main#6a27698507c61eb5ce0287e28798b8711f14a994"
+source = "git+https://github.com/unified-field-dev/valence?branch=main#fd0fd2d34abce28118bb7a8898572ae0a1f554c1"
 
 [[patch.unused]]
 name = "uf-valence-backend-indradb"
 version = "0.1.5"
-source = "git+https://github.com/unified-field-dev/valence?branch=main#6a27698507c61eb5ce0287e28798b8711f14a994"
+source = "git+https://github.com/unified-field-dev/valence?branch=main#fd0fd2d34abce28118bb7a8898572ae0a1f554c1"
 
 [[patch.unused]]
 name = "uf-valence-backend-postgres"
 version = "0.1.5"
-source = "git+https://github.com/unified-field-dev/valence?branch=main#6a27698507c61eb5ce0287e28798b8711f14a994"
+source = "git+https://github.com/unified-field-dev/valence?branch=main#fd0fd2d34abce28118bb7a8898572ae0a1f554c1"
