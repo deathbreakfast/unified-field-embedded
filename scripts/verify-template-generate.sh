@@ -24,28 +24,18 @@ command -v cargo-generate >/dev/null 2>&1 || cargo install cargo-generate --lock
 
 # Stage a clean template copy so local `target/` / sqlite / node_modules are never walked.
 echo "Staging template (excluding build artifacts)…"
-STAGE_EXCLUDES=(
-  '.git/'
-  'target/'
-  'target-docs-idio/'
-  'data/'
-  'end2end/node_modules/'
-  'end2end/playwright-report/'
-  'end2end/test-results/'
-  '*.sqlite3'
-  '*.sqlite3-*'
-  '.github/workflows/template-ci.yml'
-)
-if command -v rsync >/dev/null 2>&1; then
-  rsync -a "${STAGE_EXCLUDES[@]/#/--exclude=}" "$ROOT"/ "$STAGE"/
-else
-  # Minimal images (CI containers) may lack rsync; tar takes the same patterns.
-  tar_excludes=()
-  for pattern in "${STAGE_EXCLUDES[@]}"; do
-    tar_excludes+=("--exclude=${pattern%/}")
-  done
-  tar -C "$ROOT" "${tar_excludes[@]}" -cf - . | tar -C "$STAGE" -xf -
-fi
+rsync -a \
+  --exclude '.git/' \
+  --exclude 'target/' \
+  --exclude 'target-docs-idio/' \
+  --exclude 'data/' \
+  --exclude 'end2end/node_modules/' \
+  --exclude 'end2end/playwright-report/' \
+  --exclude 'end2end/test-results/' \
+  --exclude '*.sqlite3' \
+  --exclude '*.sqlite3-*' \
+  --exclude '.github/workflows/template-ci.yml' \
+  "$ROOT"/ "$STAGE"/
 
 echo "Generating into $DEST (project-name=$PROJECT_NAME)…"
 cargo generate \
