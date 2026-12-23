@@ -151,6 +151,14 @@ export class FailureProbe {
     };
     const onConsole = (msg: import("@playwright/test").ConsoleMessage) => {
       const text = msg.text();
+      // Gauge's page server fns answer a signed-out visitor with an error
+      // status; the page then shows its sign-in prompt.
+      if (
+        text.includes("status of 500") &&
+        GAUGE_SIGNED_OUT_SERVER_FNS.test(msg.location().url)
+      ) {
+        return;
+      }
       if (
         msg.type() === "error" &&
         !isExpectedNavigationNoise(text) &&
@@ -183,6 +191,9 @@ export class FailureProbe {
     };
     const onResponse = (response: Response) => {
       if (response.status() < 500) {
+        return;
+      }
+      if (GAUGE_SIGNED_OUT_SERVER_FNS.test(response.url())) {
         return;
       }
       const resourceType = response.request().resourceType();
@@ -226,6 +237,9 @@ export class FailureProbe {
     }
   }
 }
+
+const GAUGE_SIGNED_OUT_SERVER_FNS =
+  /\/(get_viewer_access|get_my_access|list_groups|list_group_rows|list_my_permission_requests|list_review_permission_requests)/;
 
 /** Attach a route-smoke failure probe. */
 export function attachFailureProbe(
