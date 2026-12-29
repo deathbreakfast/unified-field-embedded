@@ -132,3 +132,6 @@ server-embedded = [
 ]
 # Playwright host-conformance fixture route. Never enable in production/release hosts.
 e2e-host-conformance = ["dep:lepton-test-support", "lepton-test-support/axum"]
+
+[dev-dependencies]
+tempfile = "3"

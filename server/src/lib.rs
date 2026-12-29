@@ -449,6 +449,99 @@ pub struct BuiltHost {
     pub chronon: Arc<chronon_uf_embedded::ChrononEmbeddedRuntime>,
 }
 
+/// `Cache-Control` for files in the pkg dir named `pkg_dir_name`.
+///
+/// A release stamps its pkg dir (`pkg-<timestamp>-<sha>`), so every release
+/// serves its files from a new path and a cached file can never outlive the
+/// build it belongs to: browsers and the edge may keep it for good. Before
+/// stamping, an unchanged `/pkg` path let the Cloudflare edge serve wasm-split
+/// glue from an older release, which broke hydrate with a `LinkError`. An
+/// unstamped `pkg` (local dev, e2e) changes in place, so it must revalidate.
+#[must_use]
+pub fn pkg_cache_control(pkg_dir_name: &str) -> HeaderValue {
+    if uf_product::build_version::is_stamped_build_id(pkg_dir_name) {
+        HeaderValue::from_static("public, max-age=31536000, immutable")
+    } else {
+        HeaderValue::from_static("no-cache")
+    }
+}
+
+/// `Cache-Control` for an HTML response that set none: `private, no-cache`.
+///
+/// `no-cache` makes the browser revalidate without ruling out the
+/// back/forward cache, which Chrome skips for `no-store` pages. `private`
+/// keeps signed-in pages out of shared caches.
+fn html_cache_control(res: &axum::response::Response) -> Option<HeaderValue> {
+    let is_html = res
+        .headers()
+        .get(header::CONTENT_TYPE)
+        .and_then(|v| v.to_str().ok())
+        .is_some_and(|ct| ct.starts_with("text/html"));
+    is_html.then(|| HeaderValue::from_static("private, no-cache"))
+}
+
+/// Static site assets and the build check, mounted before the Leptos routes.
+///
+/// Serves `<site_root>/<site_pkg_dir>` at `/<site_pkg_dir>` with
+/// [`pkg_cache_control`], fonts, icons and root CSS, and merges
+/// [`uf_product::build_version::build_version_routes`] (`/_uf/build.json`,
+/// `/uf-sw.js`). A catch-all Leptos `/*any` route would otherwise SSR-wrap
+/// these paths as `text/html`, which breaks WASM and fonts.
+pub fn static_asset_routes<S: Clone + Send + Sync + 'static>(
+    leptos_options: &LeptosOptions,
+) -> Router<S> {
+    let site_root = PathBuf::from(leptos_options.site_root.as_ref());
+    // Mount path must match `LEPTOS_SITE_PKG_DIR` / `site_pkg_dir` (HTML + modulepreload
+    // use that name). Releases stamp the dir as `pkg-<timestamp>-<sha>`, so a hardcoded
+    // `/pkg` nest would SSR-wrap the stamped assets as text/html.
+    let pkg_dir_name = leptos_options
+        .site_pkg_dir
+        .as_ref()
+        .trim()
+        .trim_matches('/');
+    let pkg_dir = site_root.join(pkg_dir_name);
+    let pkg_mount = format!("/{pkg_dir_name}");
+    let fonts_dir = site_root.join("fonts");
+
+    let cache_control = pkg_cache_control(pkg_dir_name);
+    // Only files that exist get the long policy: a 404 must not be cached for a year.
+    let pkg_service = ServiceBuilder::new()
+        .layer(SetResponseHeaderLayer::overriding(
+            header::CACHE_CONTROL,
+            move |res: &axum::http::Response<
+                tower_http::services::fs::ServeFileSystemResponseBody,
+            >| {
+                let found = res.status().is_success() || res.status() == StatusCode::NOT_MODIFIED;
+                Some(if found {
+                    cache_control.clone()
+                } else {
+                    HeaderValue::from_static("no-store")
+                })
+            },
+        ))
+        .service(ServeDir::new(pkg_dir));
+
+    Router::new()
+        .nest_service(&pkg_mount, pkg_service)
+        .nest_service("/fonts", ServeDir::new(fonts_dir))
+        .route_service(
+            "/favicon.ico",
+            ServeFile::new(site_root.join("favicon.ico")),
+        )
+        .route_service(
+            "/apple-touch-icon.png",
+            ServeFile::new(site_root.join("apple-touch-icon.png")),
+        )
+        .route_service("/main.css", ServeFile::new(site_root.join("main.css")))
+        .route_service(
+            "/orbital-theme-baseline.css",
+            ServeFile::new(site_root.join("orbital-theme-baseline.css")),
+        )
+        .merge(uf_product::build_version::build_version_routes(
+            leptos_options,
+        ))
+}
+
 /// Build the Axum router for the embedded Leptos shell (+ platform runtimes).
 ///
 /// Calls [`platform::compose_embedded_platform`], seeds Valence/demo data, then
@@ -684,32 +777,12 @@ async fn build_router_from_platform(
     }
 
     // Layer order matters for a template fork:
-    //   1) static /pkg /fonts /css before Leptos (avoid SSR-wrapping WASM as HTML)
+    //   1) static /pkg-* /fonts /css and the build check (`/_uf/build.json`,
+    //      `/uf-sw.js`) before Leptos (avoid SSR-wrapping WASM as HTML)
     //   2) Photon WS routes
     //   3) Leptos SSR + shell
     //   4) files / compression / session snapshot / auth / valence Extension
-    // Serve site assets before Leptos routes. A catch-all `/*any` 404 would otherwise
-    // SSR-wrap `/pkg/*`, `/fonts/*`, and root CSS as `text/html` (breaks WASM + fonts).
-    let site_root = PathBuf::from(leptos_options.site_root.as_ref());
-    let pkg_dir = site_root.join(leptos_options.site_pkg_dir.as_ref());
-    let fonts_dir = site_root.join("fonts");
-
-    let mut app = Router::new()
-        .nest_service("/pkg", ServeDir::new(pkg_dir))
-        .nest_service("/fonts", ServeDir::new(fonts_dir))
-        .route_service(
-            "/favicon.ico",
-            ServeFile::new(site_root.join("favicon.ico")),
-        )
-        .route_service(
-            "/apple-touch-icon.png",
-            ServeFile::new(site_root.join("apple-touch-icon.png")),
-        )
-        .route_service("/main.css", ServeFile::new(site_root.join("main.css")))
-        .route_service(
-            "/orbital-theme-baseline.css",
-            ServeFile::new(site_root.join("orbital-theme-baseline.css")),
-        );
+    let mut app = static_asset_routes(&leptos_options);
     // Photon WebSocket mount (needs PHOTON_TRANSPORT_KEY + Origin allowlist).
     app = ws_router::<AppState, PhotonAuth>(app);
 
@@ -797,6 +870,13 @@ async fn build_router_from_platform(
                  base-uri 'self'; form-action 'self'",
             ),
         ))
+        // HTML must revalidate but stay storable: `no-store` would keep pages out of
+        // the browser's back/forward cache. Responses that already chose a policy
+        // keep theirs.
+        .layer(SetResponseHeaderLayer::if_not_present(
+            header::CACHE_CONTROL,
+            html_cache_control,
+        ))
         // Outermost: a panic anywhere below (a server fn handler included) would
         // otherwise reach the client as a bare, bodiless 5xx that `server_fn`'s
         // client can't decode ("missing delimiter"); log it and return a body.
@@ -879,6 +959,107 @@ mod tests {
     #[test]
     fn e2e_host_conformance_feature_compiles_seed_module() {
         let _ = std::any::type_name_of_val(&e2e_support::require_seed_token);
+    }
+
+    #[test]
+    fn pkg_cache_control_stamped_dir_is_immutable() {
+        assert_eq!(
+            pkg_cache_control("pkg-20261218093000-0123456789ab"),
+            "public, max-age=31536000, immutable"
+        );
+    }
+
+    #[test]
+    fn pkg_cache_control_unstamped_dir_revalidates() {
+        assert_eq!(pkg_cache_control("pkg"), "no-cache");
+        // Not a valid build id, so not treated as stamped.
+        assert_eq!(pkg_cache_control("pkg-"), "no-cache");
+    }
+
+    #[test]
+    fn html_cache_control_only_for_html() {
+        let html = axum::response::Response::builder()
+            .header(header::CONTENT_TYPE, "text/html; charset=utf-8")
+            .body(axum::body::Body::empty())
+            .expect("response");
+        assert_eq!(
+            html_cache_control(&html).expect("html gets a policy"),
+            "private, no-cache"
+        );
+        let json = axum::response::Response::builder()
+            .header(header::CONTENT_TYPE, "application/json")
+            .body(axum::body::Body::empty())
+            .expect("response");
+        assert!(html_cache_control(&json).is_none());
+    }
+
+    fn static_asset_app(site: &std::path::Path, pkg_dir: &str) -> Router {
+        std::fs::create_dir_all(site.join(pkg_dir)).expect("pkg dir");
+        std::fs::write(site.join(pkg_dir).join("app.wasm"), b"\0asm").expect("wasm");
+        let options = LeptosOptions::builder()
+            .output_name("host")
+            .site_root(site.to_string_lossy().to_string())
+            .site_pkg_dir(pkg_dir)
+            .build();
+        static_asset_routes(&options)
+    }
+
+    fn get(path: &str) -> axum::http::Request<axum::body::Body> {
+        axum::http::Request::get(path)
+            .body(axum::body::Body::empty())
+            .expect("request")
+    }
+
+    #[tokio::test]
+    async fn static_asset_routes_serve_build_json_and_pkg_headers() {
+        use tower::ServiceExt;
+
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let stamped = "pkg-20261218093000-0123456789ab";
+        let app = static_asset_app(tmp.path(), stamped);
+
+        let res = app
+            .clone()
+            .oneshot(get("/_uf/build.json"))
+            .await
+            .expect("build.json");
+        assert_eq!(res.status(), StatusCode::OK);
+        assert_eq!(res.headers()[header::CACHE_CONTROL], "no-store");
+        let body = axum::body::to_bytes(res.into_body(), 64 * 1024)
+            .await
+            .expect("build.json body");
+        let manifest: serde_json::Value =
+            serde_json::from_slice(&body).expect("build.json is JSON");
+        assert_eq!(manifest["build"], stamped);
+
+        let res = app
+            .clone()
+            .oneshot(get(&format!("/{stamped}/app.wasm")))
+            .await
+            .expect("wasm");
+        assert_eq!(res.status(), StatusCode::OK);
+        assert_eq!(
+            res.headers()[header::CACHE_CONTROL],
+            "public, max-age=31536000, immutable"
+        );
+
+        let res = app
+            .clone()
+            .oneshot(get(&format!("/{stamped}/missing.wasm")))
+            .await
+            .expect("missing");
+        assert_eq!(res.status(), StatusCode::NOT_FOUND);
+        assert_eq!(res.headers()[header::CACHE_CONTROL], "no-store");
+
+        let res = app.oneshot(get("/uf-sw.js")).await.expect("sw");
+        assert_eq!(res.status(), StatusCode::OK);
+
+        // An unstamped `pkg` (local dev, e2e) changes in place, so it revalidates.
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let app = static_asset_app(tmp.path(), "pkg");
+        let res = app.oneshot(get("/pkg/app.wasm")).await.expect("wasm");
+        assert_eq!(res.status(), StatusCode::OK);
+        assert_eq!(res.headers()[header::CACHE_CONTROL], "no-cache");
     }
 
     #[test]
